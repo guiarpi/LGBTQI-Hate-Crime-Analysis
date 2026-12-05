@@ -1,13 +1,19 @@
 """
-build_law_dataset.py  (v2 — NV entries resolved; missing states added)
-=======================================================================
-Builds data/state_lgbt_laws.csv
+build_law_dataset.py
+====================
+Builds data/state_lgbt_laws.csv — a broad catalogue of state and federal LGBT
+laws (marriage, anti-discrimination, hate crime, trans-specific, ...).
+
+STATUS: context dataset only, NOT used by the analysis. Entries were compiled
+by hand and have not been systematically verified against a primary source.
+The hate crime coverage used in every model comes from build_law_panel.py,
+which is sourced from MAP + the Wikipedia timeline and documents conflicts.
 """
 
 import csv
 from pathlib import Path
 
-BASE_DIR = Path(__file__).parent.parent / "LGBTQI-Hate-Crime-Analysis"
+BASE_DIR = Path(__file__).resolve().parent.parent
 OUT_PATH = BASE_DIR / "data" / "state_lgbt_laws.csv"
 OUT_PATH.parent.mkdir(exist_ok=True)
 
@@ -169,8 +175,8 @@ LAWS = [
      "HIGH", "Nevada Revised Statutes 193.1675"),
 
     ("New York", 2000, "NY Penal Law § 485.05 (Hate Crimes Act of 2000)",
-     "HATE_CRIME_LAW", "PROTECTION", "BOTH",
-     "New York Hate Crimes Act includes sexual orientation and gender identity/expression",
+     "HATE_CRIME_LAW", "PROTECTION", "SEXUAL_ORIENTATION",
+     "New York Hate Crimes Act includes sexual orientation (gender identity added by GENDA in 2019)",
      "HIGH", "New York Penal Law § 485.05"),
 
     ("Kentucky", 2001, "KRS 532.031",

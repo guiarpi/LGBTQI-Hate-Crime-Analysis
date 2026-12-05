@@ -3,8 +3,9 @@
 # =============================================================================
 # Author : Guilherme Arpi
 # Dataset: FBI UCR Hate Crime Statistics (1991-2024)
-#          US Census Gini Index by state (2010-2019)
-#          Gallup LGBT Population Estimates by state
+# Reference data (built by python/build_*.py from data/raw/):
+#          Frank state Gini panel (IRS-based), Census PEP population,
+#          Williams Institute LGBT adult share, MAP/Wikipedia hate crime law panel
 #
 # Outputs (written to /data/):
 #   lgbtq_hate_crimes_full.csv     — 1991-2024, all LGBTQI+ incidents
@@ -19,16 +20,17 @@
 # NOTE — 2026 SRS Master File (partial year / partial coverage):
 #   The FBI distributes a fixed-width SRS Master File for agencies still on the
 #   legacy Summary Reporting System.  As of 2024 most agencies report via NIBRS,
-#   so this file captures only a fraction of national incidents (~28 LGBTQI+
-#   incidents for Jan–May 2026 vs. ~500+ expected from the full annual CSV).
+#   so this file captures only a fraction of national incidents.  The file is
+#   NOT distributed with this repository; the parser is provided as-is.
 #   A parser for this format is included at the bottom of this script — see
-#   Section 7: parse_srs_master_file().  Set INCLUDE_2026_SRS <- TRUE below to
+#   Section 9: parse_srs_master_file().  Set INCLUDE_2026_SRS <- TRUE below to
 #   append those records to lgbtq_hate_crimes_full.csv.
 #
 #   Set to FALSE (default) unless you want the partial 2026 data included.
 #   File expected at: data/2026_HC_NATIONAL_MASTER_FILE.txt
 # =============================================================================
 
+## ---- setup ----
 library(tidyverse)
 library(lubridate)
 
@@ -48,6 +50,7 @@ DATA_DIR      <- file.path(BASE_DIR, "data")
 dir.create(DATA_DIR, showWarnings = FALSE, recursive = TRUE)
 
 
+## ---- load-fbi ----
 # ── 1. Load & filter FBI data ──────────────────────────────────────────────────
 message("Loading FBI hate crime dataset…")
 fbi <- read_csv(RAW_FBI, show_col_types = FALSE) |>
@@ -71,6 +74,7 @@ message(sprintf("  LGBTQI+ rows: %s (%.1f%% of total)",
                 100 * nrow(df) / nrow(fbi)))
 
 
+## ---- clean ----
 # ── 2. Clean & type-cast ───────────────────────────────────────────────────────
 message("Cleaning data…")
 
@@ -97,26 +101,51 @@ df <- df |>
   )
 
 
+## ---- features ----
 # ── 3. Feature engineering ─────────────────────────────────────────────────────
 message("Engineering features…")
 
 # ── 3a. Simplified bias category ──────────────────────────────────────────────
+# The FBI's "Anti-Lesbian, Gay, Bisexual, or Transgender (Mixed Group)" label
+# contains the words "transgender", "bisexual", "lesbian" and "gay", so it must
+# be removed before the single-group checks — otherwise every mixed-group
+# incident is mislabelled as Anti-Transgender (a bug in earlier versions that
+# put ~9,800 mixed-group incidents into the transgender series).
+# Multi-bias incidents take the first matching specific group in the order
+# below; mixed-group is used only when no specific LGBTQI+ group is named.
+MIXED_GROUP_RE <- "anti-lesbian, gay, bisexual, or transgender \\(mixed group\\)"
+
 classify_bias <- function(bias) {
-  b <- str_to_lower(bias)
+  b        <- str_to_lower(bias)
+  specific <- str_remove_all(b, MIXED_GROUP_RE)
   case_when(
-    str_detect(b, "gender non-conform")               ~ "Anti-Gender Non-Conforming",
-    str_detect(b, "transgender")                       ~ "Anti-Transgender",
-    str_detect(b, "bisexual")                          ~ "Anti-Bisexual",
-    str_detect(b, "lesbian") & !str_detect(b, "gay")  ~ "Anti-Lesbian",
-    str_detect(b, "lesbian") & str_detect(b, "gay")   ~ "Anti-LGBTQ (General)",
-    str_detect(b, "gay")                               ~ "Anti-Gay (Male)",
-    TRUE                                               ~ "Anti-LGBTQ (Other)"
+    str_detect(specific, "gender non-conform") ~ "Anti-Gender Non-Conforming",
+    str_detect(specific, "transgender")        ~ "Anti-Transgender",
+    str_detect(specific, "bisexual")           ~ "Anti-Bisexual",
+    str_detect(specific, "lesbian")            ~ "Anti-Lesbian",
+    str_detect(specific, "gay")                ~ "Anti-Gay (Male)",
+    str_detect(b, MIXED_GROUP_RE)              ~ "Anti-LGBTQ (General)",
+    TRUE                                       ~ "Anti-LGBTQ (Other)"
   )
 }
 
 # ── 3b. Offense severity ───────────────────────────────────────────────────────
-violent_terms <- c("Murder", "Rape", "Aggravated Assault", "Simple Assault",
-                   "Robbery", "Arson", "Human Trafficking")
+# IS_VIOLENT = the incident includes at least one offense involving physical
+# violence or force against a person. Exact offense-name matching (offenses are
+# ";"-separated in multi-offense incidents). Arson is excluded because the FBI
+# classifies it as a crime against property; intimidation is excluded because
+# it involves no physical contact. This is the single definition used by every
+# downstream script.
+violent_offenses <- c(
+  "Murder and Nonnegligent Manslaughter", "Negligent Manslaughter",
+  "Rape", "Sodomy", "Sexual Assault With An Object", "Criminal Sexual Contact",
+  "Aggravated Assault", "Simple Assault", "Robbery", "Kidnapping/Abduction",
+  "Human Trafficking, Commercial Sex Acts", "Human Trafficking, Involuntary Servitude"
+)
+is_violent <- function(offense) {
+  map_lgl(str_split(offense, ";"), ~ any(str_trim(.x) %in% violent_offenses)) |>
+    as.integer()
+}
 
 severity_tier <- function(offense) {
   case_when(
@@ -164,8 +193,7 @@ simplify_location <- function(loc) {
 df <- df |>
   mutate(
     BIAS_CATEGORY      = classify_bias(BIAS_DESC),
-    IS_VIOLENT         = as.integer(str_detect(OFFENSE_NAME,
-                           paste(violent_terms, collapse = "|"))),
+    IS_VIOLENT         = is_violent(OFFENSE_NAME),
     SEVERITY_TIER      = severity_tier(OFFENSE_NAME),
     SEASON             = season_from_month(MONTH),
     JUVENILE_INVOLVED  = as.integer(JUVENILE_VICTIM_COUNT > 0 |
@@ -175,7 +203,8 @@ df <- df |>
   )
 
 
-# ── 4. Save full dataset (1991-2019) ───────────────────────────────────────────
+## ---- save-full ----
+# ── 4. Save full dataset (1991-2024) ───────────────────────────────────────────
 full_cols <- c(
   "INCIDENT_ID", "YEAR", "MONTH", "MONTH_NAME", "SEASON",
   "STATE_NAME", "STATE_ABBR", "REGION_NAME", "DIVISION_NAME",
@@ -201,6 +230,7 @@ message(sprintf("  Rows: %s  |  Years: %d–%d",
                 min(df$YEAR), max(df$YEAR)))
 
 
+## ---- load-reference ----
 # ── 5 / 6. Load auxiliary reference datasets, then build enriched ─────────────
 # Note: enriched dataset is built by joining df with Gini + population reference
 # data, so we load reference datasets first, then produce both outputs.
@@ -240,6 +270,7 @@ message(sprintf("  Law panel:          %s rows (%d–%d)",
                 min(law_panel$DATA_YEAR), max(law_panel$DATA_YEAR)))
 
 
+## ---- state-year ----
 # ── 7. State-year aggregate (Tableau / geographic analysis) ──────────────────
 # Two normalisation tracks:
 #   RATE_PER_100K_TOTAL  — incidents / 100k total population (1991–2024, full range)
@@ -299,6 +330,7 @@ message(sprintf("  RATE_PER_100K_TOTAL: available for all years (Track 1)"))
 message(sprintf("  RATE_PER_100K_LGBT:  available 2012+ only (Track 2, by design)"))
 
 
+## ---- enriched ----
 # ── 8. Build enriched dataset (2010-2024, incident-level + policy + demographic) ─
 # Joins each incident row with year-specific Gini, total population, and
 # (where available) LGBT population fraction.  This is the primary ML input.
@@ -328,17 +360,6 @@ enriched <- df |>
       round(TOTAL_POPULATION * (LGBT_PCT / 100)),
       NA_real_
     ),
-    # Two-track per-incident rates (aggregated at incident level for ML)
-    RATE_PER_100K_TOTAL = if_else(
-      !is.na(TOTAL_POPULATION) & TOTAL_POPULATION > 0,
-      round((1 / TOTAL_POPULATION) * 100000, 8),
-      NA_real_
-    ),
-    RATE_PER_100K_LGBT = if_else(
-      !is.na(LGBT_POPULATION) & LGBT_POPULATION > 0,
-      round((1 / LGBT_POPULATION) * 100000, 8),
-      NA_real_
-    )
   )
 
 enrich_out <- file.path(DATA_DIR, "lgbtq_hate_crimes_enriched.csv")
@@ -358,7 +379,8 @@ message("  state_year_aggregate.csv        — state × year summary with two-tr
 
 
 # =============================================================================
-# 7. SRS Master File parser (2026 fixed-width format)
+## ---- srs-parser ----
+# 9. SRS Master File parser (2026 fixed-width format)
 # =============================================================================
 # The FBI distributes a proprietary fixed-width "SRS National Master File" for
 # agencies still on the legacy Summary Reporting System.  This section parses
@@ -376,39 +398,23 @@ message("  state_year_aggregate.csv        — state × year summary with two-tr
 #   [221:223] Bias motivation code (2-digit numeric; blank = non-hate-crime)
 #
 # LGBTQI+ bias codes: 41=Anti-Gay(M), 42=Anti-Lesbian, 43=Anti-LGBTQ(Mixed),
-#   44=Anti-Heterosexual, 45=Anti-Bisexual, 71=Anti-Transgender,
-#   72=Anti-Gender Non-Conforming
+#   45=Anti-Bisexual, 71=Anti-Transgender, 72=Anti-Gender Non-Conforming
+#   (44 = Anti-Heterosexual is excluded, consistent with the CSV filter above)
 # =============================================================================
 
-# ── State code → abbreviation lookup ─────────────────────────────────────────
-srs_state_lookup <- tribble(
-  ~code, ~abbr, ~name,
-  "01", "AL", "Alabama",      "02", "AK", "Alaska",      "03", "AR", "Arkansas",
-  "04", "AZ", "Arizona",      "05", "CA", "California",  "06", "CO", "Colorado",
-  "07", "CT", "Connecticut",  "08", "DE", "Delaware",    "09", "DC", "District of Columbia",
-  "10", "FL", "Florida",      "11", "GA", "Georgia",     "12", "ID", "Idaho",
-  "13", "IL", "Illinois",     "14", "IN", "Indiana",     "15", "IA", "Iowa",
-  "16", "KS", "Kansas",       "17", "KY", "Kentucky",    "18", "LA", "Louisiana",
-  "19", "ME", "Maine",        "20", "MD", "Maryland",    "21", "MA", "Massachusetts",
-  "22", "MI", "Michigan",     "23", "MN", "Minnesota",   "24", "MS", "Mississippi",
-  "25", "MO", "Missouri",     "26", "MT", "Montana",     "27", "NE", "Nebraska",
-  "28", "NV", "Nevada",       "29", "NH", "New Hampshire","30", "NJ", "New Jersey",
-  "31", "NM", "New Mexico",   "32", "NY", "New York",    "33", "NC", "North Carolina",
-  "34", "ND", "North Dakota", "35", "OH", "Ohio",        "36", "OK", "Oklahoma",
-  "37", "OR", "Oregon",       "38", "PA", "Pennsylvania","39", "RI", "Rhode Island",
-  "40", "SC", "South Carolina","41", "SD", "South Dakota","42", "TN", "Tennessee",
-  "43", "TX", "Texas",        "44", "UT", "Utah",        "45", "VT", "Vermont",
-  "46", "VA", "Virginia",     "47", "WA", "Washington",  "48", "WV", "West Virginia",
-  "49", "WI", "Wisconsin",    "50", "AK", "Alaska",      "51", "WY", "Wyoming",
-  "52", "PR", "Puerto Rico",  "53", "GU", "Guam"
+# ── State abbreviation → name lookup ─────────────────────────────────────────
+srs_state_lookup <- tibble(
+  abbr = c(state.abb, "DC", "PR", "GU"),
+  name = c(state.name, "District of Columbia", "Puerto Rico", "Guam")
 )
 
 # ── NIBRS offense code → readable offense name ────────────────────────────────
 nibrs_offense_map <- c(
-  "09A" = "Murder/Non-Negligent Homicide", "09B" = "Negligent Manslaughter",
+  "09A" = "Murder and Nonnegligent Manslaughter", "09B" = "Negligent Manslaughter",
   "09C" = "Justifiable Homicide",          "100" = "Kidnapping/Abduction",
-  "11A" = "Forcible Rape",                 "11B" = "Sexual Assault w/Object",
-  "11C" = "Fondling",                      "11D" = "Statutory Rape",
+  "11A" = "Rape",                          "11B" = "Sodomy",
+  "11C" = "Sexual Assault With An Object", "11D" = "Criminal Sexual Contact",
+  "36B" = "Statutory Rape",
   "120" = "Robbery",                       "13A" = "Aggravated Assault",
   "13B" = "Simple Assault",               "13C" = "Intimidation",
   "200" = "Arson",                         "210" = "Extortion/Blackmail",
@@ -419,7 +425,7 @@ nibrs_offense_map <- c(
   "23H" = "All Other Larceny",            "240" = "Motor Vehicle Theft",
   "250" = "Counterfeiting/Forgery",       "260" = "False Pretenses/Fraud",
   "270" = "Embezzlement",                 "280" = "Stolen Property Offenses",
-  "290" = "Destruction/Damage/Vandalism", "35A" = "Drug Sale/Manufacturing",
+  "290" = "Destruction/Damage/Vandalism of Property", "35A" = "Drug Sale/Manufacturing",
   "35B" = "Drug Possession",              "36A" = "Gambling Equipment Violations",
   "370" = "Pornography/Obscene Material", "40A" = "Prostitution",
   "520" = "Weapon Law Violations",        "90A" = "Bad Checks",
@@ -430,8 +436,8 @@ nibrs_offense_map <- c(
 # ── Bias code → BIAS_DESC string (matching existing CSV vocabulary) ────────────
 bias_code_to_desc <- c(
   "41" = "Anti-Gay (Male)",               "42" = "Anti-Lesbian",
-  "43" = "Anti-Lesbian, Gay, Bisexual, or Transgender (Mixed)",
-  "44" = "Anti-Heterosexual",             "45" = "Anti-Bisexual",
+  "43" = "Anti-Lesbian, Gay, Bisexual, or Transgender (Mixed Group)",
+                                          "45" = "Anti-Bisexual",
   "71" = "Anti-Transgender",              "72" = "Anti-Gender Non-Conforming"
 )
 
@@ -451,7 +457,7 @@ parse_srs_master_file <- function(filepath) {
   message(sprintf("  Total IR records: %s", format(length(ir_lines), big.mark = ",")))
 
   # LGBTQI+ bias codes (2-digit numeric, at 1-based position 222-223)
-  lgbtq_bias_codes <- c("41", "42", "43", "44", "45", "71", "72")
+  lgbtq_bias_codes <- c("41", "42", "43", "45", "71", "72")
 
   # Extract fields using fixed-width positions (1-based for substr())
   extract_field <- function(lines, start, end) trimws(substr(lines, start, end))
@@ -505,8 +511,7 @@ parse_srs_master_file <- function(filepath) {
     BIAS_DESC       = bias_descs,
     BIAS_CATEGORY   = classify_bias(bias_descs),
     OFFENSE_NAME    = offense_names,
-    IS_VIOLENT      = as.integer(str_detect(
-                        offense_names, paste(violent_terms, collapse = "|"))),
+    IS_VIOLENT      = is_violent(offense_names),
     SEVERITY_TIER   = severity_tier(offense_names),
     VICTIM_COUNT    = NA_integer_,
     TOTAL_OFFENDER_COUNT  = NA_integer_,

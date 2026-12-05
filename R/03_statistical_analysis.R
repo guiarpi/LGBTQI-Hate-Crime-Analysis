@@ -13,11 +13,15 @@
 #   1. Mann-Kendall trend test     — monotonic trend in annual incidents (1991–2024)
 #   2. Welch's t-test              — incident rate: states with vs. without law
 #                                    (Track 1 all years; Track 2 2012+ only)
-#   3. Subgroup growth rates       — CAGR 1991→2024 by bias category
+#   3. Subgroup growth rates       — CAGR from each category's first recorded
+#                                    year (1991, or 2013 for gender identity) to 2024
 #   4. Spearman correlation matrix — key numeric variables (state × year)
 #   5. OLS multiple regression     — primary: Track 1 (all years);
 #                                    secondary: Track 2 (2012+)
-#   6. Chi-square test             — season × violent/non-violent offense
+#      + robustness: two-way fixed effects (state + year) with state-clustered
+#        SEs; ACS Gini in place of Frank Gini (2010–2024)
+#   6. Seasonality                 — goodness-of-fit (are incidents spread evenly
+#                                    across seasons?) + chi-square season × violent
 #
 # Outputs:
 #   reports/statistical_findings.txt
@@ -27,6 +31,7 @@
 #   charts/14_subgroup_growth_rates.png
 # =============================================================================
 
+## ---- setup ----
 library(tidyverse)
 library(scales)
 library(patchwork)
@@ -73,6 +78,7 @@ add_result <- function(...) {
 }
 
 
+## ---- load ----
 # ── Load data ──────────────────────────────────────────────────────────────────
 message("Loading data…")
 
@@ -107,6 +113,7 @@ message(sprintf("  Loaded %d incident rows (full), %d state-year rows (sy)",
                 nrow(full), nrow(sy)))
 
 
+## ---- mann-kendall ----
 # ══════════════════════════════════════════════════════════════════════════════
 # 1. MANN-KENDALL TREND TEST
 #    Non-parametric test for monotonic trend in annual incident counts.
@@ -152,6 +159,7 @@ message(paste(mk_lines, collapse = "\n"))
 add_result(mk_lines)
 
 
+## ---- ttest ----
 # ══════════════════════════════════════════════════════════════════════════════
 # 2. WELCH'S T-TEST — Hate crime law impact
 #    Track 1: RATE_PER_100K_TOTAL, all years
@@ -185,7 +193,7 @@ run_ttest <- function(data, rate_col, label) {
 
   tt        <- t.test(RATE ~ HAS_LAW, data = d, var.equal = FALSE)
   pooled_sd <- sqrt((var(no_law) + var(has_law)) / 2)
-  cohens_d  <- (mean(no_law) - mean(has_law)) / pooled_sd
+  cohens_d  <- (mean(has_law) - mean(no_law)) / pooled_sd   # > 0 ⇒ higher rate with law
 
   law_medians <- d |>
     group_by(LAW_LEVEL) |>
@@ -224,6 +232,7 @@ sy_t2 <- sy |> filter(DATA_YEAR >= 2012)
 tt2 <- run_ttest(sy_t2, "RATE_PER_100K_LGBT",
                  "Incidents per 100k LGBT adults (Track 2, 2012–2024)")
 
+## ---- law-bar ----
 # ── Chart 13: side-by-side law comparison (both tracks) ──────────────────────
 make_law_bar <- function(result, rate_col, title, subtitle) {
   if (is.null(result)) return(NULL)
@@ -284,6 +293,7 @@ if (!is.null(p13a) && !is.null(p13b)) {
 }
 
 
+## ---- growth ----
 # ══════════════════════════════════════════════════════════════════════════════
 # 3. SUBGROUP GROWTH RATES (1991 → latest year)
 # ══════════════════════════════════════════════════════════════════════════════
@@ -295,22 +305,30 @@ main_cats <- c("Anti-Gay (Male)", "Anti-Lesbian", "Anti-LGBTQ (General)",
 yr_min <- min(full$YEAR, na.rm = TRUE)
 yr_max <- max(full$YEAR, na.rm = TRUE)
 
-cat_ends <- full |>
+# Each category is measured from its first recorded year: gender-identity
+# categories did not exist in FBI reporting before 2013, so measuring them
+# from 1991 would divide by an artificial zero.
+cat_year_counts <- full |>
   filter(BIAS_CATEGORY %in% main_cats) |>
-  count(YEAR, BIAS_CATEGORY, name = "INCIDENTS") |>
-  filter(YEAR %in% c(yr_min, yr_max)) |>
-  pivot_wider(names_from = YEAR, values_from = INCIDENTS, values_fill = 0) |>
-  rename(FIRST = 2, LAST = 3) |>
+  count(YEAR, BIAS_CATEGORY, name = "INCIDENTS")
+
+cat_ends <- cat_year_counts |>
+  group_by(BIAS_CATEGORY) |>
+  summarise(
+    FIRST_YEAR = min(YEAR),
+    FIRST      = INCIDENTS[YEAR == min(YEAR)],
+    LAST       = sum(INCIDENTS[YEAR == yr_max]),
+    .groups    = "drop"
+  ) |>
   mutate(
-    FIRST        = pmax(FIRST, 1),
     TOTAL_GROWTH = round((LAST - FIRST) / FIRST * 100, 1),
-    YEARS_SPAN   = yr_max - yr_min,
+    YEARS_SPAN   = yr_max - FIRST_YEAR,
     CAGR         = round(((LAST / FIRST)^(1 / YEARS_SPAN) - 1) * 100, 2)
   )
 
 growth_lines <- c(
-  sprintf("3. Subgroup Growth Rates (%d → %d)", yr_min, yr_max),
-  capture.output(print(cat_ends |> select(BIAS_CATEGORY, FIRST, LAST,
+  sprintf("3. Subgroup Growth Rates (first recorded year → %d)", yr_max),
+  capture.output(print(cat_ends |> select(BIAS_CATEGORY, FIRST_YEAR, FIRST, LAST,
                                           TOTAL_GROWTH, CAGR)))
 )
 message(paste(growth_lines, collapse = "\n"))
@@ -322,22 +340,23 @@ p14 <- ggplot(cat_ends,
                   y = TOTAL_GROWTH,
                   fill = TOTAL_GROWTH > 0)) +
   geom_col(width = 0.65, alpha = 0.85) +
-  geom_text(aes(label = sprintf("%+.1f%%", TOTAL_GROWTH),
+  geom_text(aes(label = sprintf("%+.0f%%  (%d → %d)", TOTAL_GROWTH, FIRST, LAST),
                 hjust = ifelse(TOTAL_GROWTH >= 0, -0.15, 1.15)),
             size = 3.5) +
   coord_flip() +
   scale_fill_manual(values = c("TRUE" = "#1565C0", "FALSE" = "#B71C1C"),
                     guide  = "none") +
   scale_y_continuous(labels = function(x) paste0(x, "%"),
-                     expand = expansion(mult = c(0.15, 0.2))) +
+                     expand = expansion(mult = c(0.05, 0.45))) +
   labs(title    = "Total Growth in LGBTQI+ Hate Crime Incidents by Subgroup",
-       subtitle = sprintf("%d → %d", yr_min, yr_max),
+       subtitle = sprintf("First recorded year → %d (Anti-Transgender from 2013). Small bases inflate %%; see counts in report.", yr_max),
        x = NULL, y = "% Change") +
   theme_hate()
 
 save_chart(p14, "14_subgroup_growth_rates.png", width = 9, height = 5)
 
 
+## ---- correlation ----
 # ══════════════════════════════════════════════════════════════════════════════
 # 4. SPEARMAN CORRELATION MATRIX
 #    Two versions:
@@ -423,6 +442,7 @@ corr_lines <- c(
 add_result(corr_lines)
 
 
+## ---- ols ----
 # ══════════════════════════════════════════════════════════════════════════════
 # 5. OLS MULTIPLE REGRESSION
 #    Primary   (Track 1): RATE_PER_100K_TOTAL ~ GINI + LOG_TOTAL_POP +
@@ -485,6 +505,80 @@ reg_t2 <- build_reg_data(sy |> filter(DATA_YEAR >= 2012), "RATE_PER_100K_LGBT")
 ols_t1 <- run_ols(reg_t1, "Track 1 — per 100k total pop. (1991–2024)")
 ols_t2 <- run_ols(reg_t2, "Track 2 — per 100k LGBT adults (2012–2024)")
 
+## ---- robustness ----
+# ── 5b. Robustness ────────────────────────────────────────────────────────────
+# Pooled OLS treats 1,500 state-years as independent and mixes between-state
+# with within-state variation. Two checks:
+#   (i)  state-clustered standard errors (CR1) for the pooled model;
+#   (ii) two-way fixed effects (state + year dummies): identifies the law and
+#        Gini effects only from changes WITHIN a state over time, net of
+#        national year shocks — the design that actually supports a
+#        "within-state" interpretation.
+cluster_se <- function(model, cluster) {
+  X  <- model.matrix(model)
+  u  <- residuals(model)
+  n  <- nrow(X); k <- ncol(X); G <- length(unique(cluster))
+  bread <- solve(crossprod(X))
+  meat  <- Reduce(`+`, lapply(split(seq_len(n), cluster), function(i) {
+    s <- crossprod(X[i, , drop = FALSE], u[i]); s %*% t(s)
+  }))
+  V <- (G / (G - 1)) * ((n - 1) / (n - k)) * bread %*% meat %*% bread
+  se <- sqrt(diag(V))
+  est <- coef(model)
+  tibble(term = names(est), estimate = est, cluster_se = se,
+         statistic = est / se,
+         p.value = 2 * pt(-abs(est / se), df = G - 1))
+}
+
+fmt_coef_table <- function(tbl) {
+  capture.output(
+    tbl |>
+      filter(!str_detect(term, "^factor\\(")) |>
+      mutate(sig = case_when(p.value < 0.001 ~ "***", p.value < 0.01 ~ "**",
+                             p.value < 0.05 ~ "*", TRUE ~ "")) |>
+      print(n = Inf)
+  )
+}
+
+run_fe <- function(data, label) {
+  m_fe <- lm(RATE ~ GINI_COEFFICIENT + LOG_TOTAL_POP + LAW_LEVEL +
+               factor(STATE_NAME) + factor(DATA_YEAR), data = data)
+  lines <- c(
+    sprintf("5b. Robustness — %s", label),
+    "   (i) Pooled OLS, state-clustered SEs:",
+    fmt_coef_table(cluster_se(lm(RATE ~ GINI_COEFFICIENT + LOG_TOTAL_POP +
+                                   LAW_LEVEL + YEAR_C, data = data),
+                              data$STATE_NAME)),
+    "",
+    sprintf("   (ii) Two-way FE (state + year dummies, not shown), state-clustered SEs | n = %d, states = %d",
+            nobs(m_fe), n_distinct(data$STATE_NAME)),
+    fmt_coef_table(cluster_se(m_fe, data$STATE_NAME))
+  )
+  message(paste(lines, collapse = "\n"))
+  add_result(lines)
+  m_fe
+}
+
+fe_t1 <- run_fe(reg_t1, "Track 1 — per 100k total pop. (1991–2024)")
+fe_t2 <- run_fe(reg_t2, "Track 2 — per 100k LGBT adults (2012–2024)")
+
+# (iii) Swap the Frank (IRS) Gini for the Census ACS household Gini, 2010–2024
+if ("GINI_ACS" %in% names(sy)) {
+  reg_acs <- build_reg_data(
+      sy |> filter(DATA_YEAR >= 2010, !is.na(GINI_ACS)) |>
+        mutate(GINI_COEFFICIENT = GINI_ACS),
+      "RATE_PER_100K_TOTAL")
+  m_acs <- lm(RATE ~ GINI_COEFFICIENT + LOG_TOTAL_POP + LAW_LEVEL + YEAR_C, data = reg_acs)
+  acs_lines <- c(
+    sprintf("5c. Robustness — ACS Gini instead of Frank Gini (Track 1, 2010–2024 excl. 2020) | n = %d",
+            nobs(m_acs)),
+    fmt_coef_table(cluster_se(m_acs, reg_acs$STATE_NAME))
+  )
+  message(paste(acs_lines, collapse = "\n"))
+  add_result(acs_lines)
+}
+
+## ---- diagnostics ----
 # Chart 12 — Regression diagnostics (Track 1 primary model)
 reg_diag <- augment(ols_t1)
 
@@ -515,10 +609,34 @@ p12 <- p12a + p12b +
 save_chart(p12, "12_regression_diagnostics.png", width = 12, height = 5)
 
 
+## ---- seasonality ----
 # ══════════════════════════════════════════════════════════════════════════════
-# 6. CHI-SQUARE TEST — Season × Violent/Non-violent
+# 6. SEASONALITY
+#   6a. Goodness-of-fit: are incidents spread across seasons in proportion to
+#       the number of days in each season? (tests "is there a seasonal peak?")
+#   6b. Chi-square of independence: does the violent share differ by season?
 # ══════════════════════════════════════════════════════════════════════════════
-message("\n6. Chi-square: season vs. offense type…")
+message("\n6. Seasonality…")
+
+season_counts <- full |>
+  filter(SEASON %in% c("Spring","Summer","Fall","Winter")) |>
+  count(SEASON) |>
+  mutate(SEASON = factor(SEASON, levels = c("Spring","Summer","Fall","Winter"))) |>
+  arrange(SEASON)
+season_days <- c(Spring = 92, Summer = 92, Fall = 91, Winter = 90.25)
+gof <- chisq.test(season_counts$n, p = season_days[as.character(season_counts$SEASON)] /
+                    sum(season_days))
+gof_lines <- c(
+  "6a. Goodness-of-fit — incidents by season vs. days in season",
+  sprintf("   χ² = %.2f  |  df = %d  |  p = %.3g", gof$statistic, gof$parameter, gof$p.value),
+  sprintf("   Incidents per day: %s",
+          paste(sprintf("%s %.1f", season_counts$SEASON,
+                        season_counts$n / season_days[as.character(season_counts$SEASON)] /
+                          n_distinct(full$YEAR)),
+                collapse = " | "))
+)
+message(paste(gof_lines, collapse = "\n"))
+add_result(gof_lines)
 
 season_tbl <- full |>
   filter(SEASON %in% c("Spring","Summer","Fall","Winter")) |>
@@ -535,12 +653,14 @@ rownames(ct_matrix) <- season_tbl$SEASON
 chi_test <- chisq.test(ct_matrix)
 
 chi_lines <- c(
-  "6. Chi-Square Test — Season × Violent/Non-violent Offense",
+  "6b. Chi-Square Test of Independence — Season × Violent/Non-violent Offense",
   sprintf("   χ² = %.4f  |  df = %d  |  p = %.6f",
           chi_test$statistic, chi_test$parameter, chi_test$p.value),
   sprintf("   %s", ifelse(chi_test$p.value < 0.05,
-                          "Significant seasonal variation in violence pattern",
-                          "No significant seasonal variation")),
+                          "Violent share differs by season",
+                          "Violent share does not differ significantly by season")),
+  sprintf("   Cramér's V = %.3f (effect size; < 0.1 is negligible)",
+          sqrt(chi_test$statistic / (sum(ct_matrix) * (min(dim(ct_matrix)) - 1)))),
   "", "   Observed counts:",
   capture.output(print(ct_matrix))
 )
@@ -548,6 +668,7 @@ message(paste(chi_lines, collapse = "\n"))
 add_result(chi_lines)
 
 
+## ---- report ----
 # ── Write report ───────────────────────────────────────────────────────────────
 report_path <- file.path(REPORTS_DIR, "statistical_findings.txt")
 writeLines(report_lines, report_path)

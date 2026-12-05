@@ -1,190 +1,126 @@
 """
 build_law_panel.py
 ==================
-Derives data/state_law_panel.csv from data/state_lgbt_laws.csv.
+Builds data/state_law_panel.csv — time-varying state hate crime law coverage
+for sexual orientation (SO) and gender identity (GI), 51 states × 1991–2024.
 
-Output: one row per state × year (1991–2024), 51 states × 34 years = 1,734 rows.
-
-Columns
+Sources
 -------
-  State            : state name
-  Year             : calendar year (1991–2024)
-  HC_LAW_SO        : 1 if state had a hate crime law covering sexual orientation
-                     in this year, 0 otherwise
-  HC_LAW_GI        : 1 if state had a hate crime law covering gender identity
-                     in this year, 0 otherwise
-  LAW_LEVEL        : 0 = no HC coverage | 1 = SO only | 2 = SO + GI
-  SO_ADOPT_YEAR    : year state adopted SO hate crime coverage (NA if never)
-  GI_ADOPT_YEAR    : year state adopted GI hate crime coverage (NA if never)
-  Confidence       : HIGH | MEDIUM — inherited from source record
-  Notes            : brief explanation of the coverage status
+  Adoption years : Wikipedia, "Hate crime laws in the United States",
+                   §2.1 timeline (permanent link oldid 1380683655).
+  Current status : Movement Advancement Project (MAP), Hate Crime Laws map,
+                   https://www.mapresearch.org/equality-maps/hate_crime_laws
+                   (data as of Dec 2026).
 
-Methodology note
-----------------
-  Only STATE-level hate crime laws are used to derive LAW_LEVEL.
-  The federal Matthew Shepard Act (2009) extended federal jurisdiction but did
-  not enact a state hate crime law — states without their own statute remain at
-  LAW_LEVEL = 0 for the purposes of this analysis, which compares state-level
-  policy environments.
+Where the two sources disagree, MAP's classification of the *statute* wins and
+the conflict is recorded in Notes with Confidence = MEDIUM. Only enumerated
+state statutes count: data-collection-only laws, AG interpretations and the
+federal Shepard-Byrd Act (2009) do not change LAW_LEVEL.
 
-  For years before a state's adoption year, HC_LAW_SO / HC_LAW_GI = 0.
-  For years on or after the adoption year, HC_LAW_SO / HC_LAW_GI = 1.
-  States with no HC law in the source dataset remain 0 throughout.
+Output columns
+--------------
+  State, Year, HC_LAW_SO, HC_LAW_GI,
+  LAW_LEVEL      0 = no SO/GI coverage | 1 = SO only | 2 = SO + GI
+  SO_ADOPT_YEAR, GI_ADOPT_YEAR, Confidence, Notes
 
-Usage
------
-  python3 build_law_panel.py
-  (run after build_law_dataset.py)
+Usage (from the repository root, no internet needed):
+    python3 python/build_law_panel.py
 """
 
 import csv
 from pathlib import Path
 
-BASE_DIR   = Path(__file__).parent.parent / "LGBTQI-Hate-Crime-Analysis"
-LAWS_PATH  = BASE_DIR / "data" / "state_lgbt_laws.csv"
-PANEL_PATH = BASE_DIR / "data" / "state_law_panel.csv"
+ROOT = Path(__file__).resolve().parent.parent
+OUT  = ROOT / "data" / "state_law_panel.csv"
+YEARS = range(1991, 2025)
 
-YEARS = list(range(1991, 2025))   # 1991–2024
+# State: (SO year, GI year, repeal year or None, confidence, note)
+# None = never covered within the source data.
+LAWS = {
+    "Alabama":              (None, None, None, "HIGH", "No SO/GI coverage"),
+    "Alaska":               (None, None, None, "HIGH", "No SO/GI coverage"),
+    "Arizona":              (2003, None, None, "HIGH", "SO only"),
+    "Arkansas":             (None, None, None, "HIGH", "No bias-crime statute"),
+    "California":           (1984, 1998, None, "HIGH", ""),
+    "Colorado":             (2005, 2005, None, "HIGH", ""),
+    "Connecticut":          (1987, 2004, None, "HIGH", ""),
+    "Delaware":             (1997, 2013, None, "HIGH", ""),
+    "District of Columbia": (1990, 1990, None, "HIGH", ""),
+    "Florida":              (1991, None, None, "HIGH", "SO only"),
+    "Georgia":              (2020, 2020, None, "MEDIUM",
+                             "2000 statute (struck down 2004) did not reliably enumerate SO/GI "
+                             "(Wikipedia entry is 'citation needed'); coded from 2020 law"),
+    "Hawaii":               (2003, 2003, None, "HIGH", ""),
+    "Idaho":                (None, None, None, "HIGH", "No SO/GI coverage"),
+    "Illinois":             (1991, 2016, None, "HIGH", ""),
+    "Indiana":              (None, None, None, "MEDIUM",
+                             "MAP: no hate crime law (2019 statute not enumerated; data collection covers SO)"),
+    "Iowa":                 (1992, None, None, "HIGH", "SO only"),
+    "Kansas":               (2002, None, None, "HIGH", "SO only"),
+    "Kentucky":             (2000, None, None, "HIGH", "SO only"),
+    "Louisiana":            (1997, None, None, "HIGH", "SO only"),
+    "Maine":                (1993, 2019, None, "HIGH", ""),
+    "Maryland":             (2005, 2005, None, "HIGH", ""),
+    "Massachusetts":        (1996, 2012, None, "HIGH", ""),
+    "Michigan":             (None, None, None, "MEDIUM",
+                             "SO+GI law enacted after the study window (MAP: 2025; Wikipedia: 2024)"),
+    "Minnesota":            (1989, 1993, None, "HIGH", ""),
+    "Mississippi":          (None, None, None, "HIGH", "No SO/GI coverage"),
+    "Missouri":             (1999, 1999, None, "HIGH", ""),
+    "Montana":              (None, None, None, "HIGH", "No SO/GI coverage"),
+    "Nebraska":             (1997, None, None, "HIGH", "SO only"),
+    "Nevada":               (1989, 2013, None, "HIGH", ""),
+    "New Hampshire":        (1991, 2019, None, "HIGH", ""),
+    "New Jersey":           (1990, 2008, None, "HIGH", ""),
+    "New Mexico":           (2003, 2003, None, "HIGH", ""),
+    "New York":             (2000, 2019, None, "HIGH", "GI added by GENDA (2019)"),
+    "North Carolina":       (None, None, None, "HIGH", "No SO/GI coverage"),
+    "North Dakota":         (None, None, None, "HIGH", "No SO/GI coverage"),
+    "Ohio":                 (None, None, None, "HIGH", "No SO/GI coverage"),
+    "Oklahoma":             (None, None, None, "HIGH", "No SO/GI coverage"),
+    "Oregon":               (1989, 2008, None, "HIGH", ""),
+    "Pennsylvania":         (2002, 2002, 2008, "HIGH",
+                             "2002 amendment struck down by PA Supreme Court in 2008"),
+    "Rhode Island":         (1998, None, None, "MEDIUM",
+                             "MAP: statute covers SO only (data collection covers GI); Wikipedia lists GI 2012"),
+    "South Carolina":       (None, None, None, "HIGH", "No bias-crime statute"),
+    "South Dakota":         (None, None, None, "HIGH", "No SO/GI coverage"),
+    "Tennessee":            (2000, None, None, "MEDIUM",
+                             "MAP: statute names SO only (AG interprets 'gender' to cover GI); Wikipedia lists GI 2019"),
+    "Texas":                (1993, None, None, "HIGH", "SO only ('sexual preference')"),
+    "Utah":                 (2019, 2019, None, "HIGH", ""),
+    "Vermont":              (1990, 1999, None, "HIGH", ""),
+    "Virginia":             (2020, 2020, None, "HIGH", ""),
+    "Washington":           (1993, 2009, None, "MEDIUM",
+                             "GI year from MAP (2009); Wikipedia lists 2019"),
+    "West Virginia":        (None, None, None, "HIGH", "No SO/GI coverage"),
+    "Wisconsin":            (1988, None, None, "HIGH", "SO only"),
+    "Wyoming":              (None, None, None, "HIGH", "No bias-crime statute"),
+}
+assert len(LAWS) == 51
 
-# All 50 states + DC — ensures every state appears even if absent from laws CSV
-ALL_STATES = [
-    "Alabama", "Alaska", "Arizona", "Arkansas", "California",
-    "Colorado", "Connecticut", "Delaware", "District of Columbia", "Florida",
-    "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana",
-    "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine",
-    "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi",
-    "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire",
-    "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota",
-    "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island",
-    "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah",
-    "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin",
-    "Wyoming",
-]
 
-# ─── Load laws CSV ────────────────────────────────────────────────────────────
-with open(LAWS_PATH, newline="", encoding="utf-8") as f:
-    laws = list(csv.DictReader(f))
+def covered(adopt, repeal, year):
+    return int(adopt is not None and year >= adopt and (repeal is None or year < repeal))
 
-# Filter to state-level hate crime PROTECTION records only
-# (exclude federal USA entry — see methodology note above)
-hc_laws = [
-    r for r in laws
-    if r["Category"] == "HATE_CRIME_LAW"
-    and r["Direction"] == "PROTECTION"
-    and r["State"] != "USA"
-]
 
-# ─── Derive adoption years per state ─────────────────────────────────────────
-# SO adoption year: earliest year any HC_LAW PROTECTION covers SO or BOTH
-# GI adoption year: earliest year any HC_LAW PROTECTION covers GI or BOTH
-
-so_years   = {}   # state -> (year, confidence)
-gi_years   = {}   # state -> (year, confidence)
-
-for r in hc_laws:
-    state = r["State"]
-    year  = int(r["Year"])
-    scope = r["Scope"]
-    conf  = r["Confidence"]
-
-    if scope in ("SEXUAL_ORIENTATION", "BOTH"):
-        if state not in so_years or year < so_years[state][0]:
-            so_years[state] = (year, conf)
-
-    if scope in ("GENDER_IDENTITY", "BOTH"):
-        if state not in gi_years or year < gi_years[state][0]:
-            gi_years[state] = (year, conf)
-
-# ─── Build the panel ─────────────────────────────────────────────────────────
-panel_rows = []
-
-for state in ALL_STATES:
-    so_info = so_years.get(state)   # (year, confidence) or None
-    gi_info = gi_years.get(state)   # (year, confidence) or None
-
-    so_year = so_info[0] if so_info else None
-    gi_year = gi_info[0] if gi_info else None
-
-    # Confidence: inherit from source; if both SO and GI present, use lower
-    def conf_rank(c):
-        return {"HIGH": 0, "MEDIUM": 1, "NEEDS_VERIFICATION": 2}.get(c, 3)
-
-    conf_values = []
-    if so_info: conf_values.append(so_info[1])
-    if gi_info: conf_values.append(gi_info[1])
-    confidence = min(conf_values, key=conf_rank) if conf_values else "HIGH"
-
-    # Build note
-    if so_year is None:
-        note = "No state hate crime law covering SO or GI"
-    elif gi_year is None:
-        note = f"SO covered from {so_year}; GI not covered as of 2024"
-    else:
-        note = f"SO covered from {so_year}; GI covered from {gi_year}"
-
-    for year in YEARS:
-        has_so = 1 if (so_year is not None and year >= so_year) else 0
-        has_gi = 1 if (gi_year is not None and year >= gi_year) else 0
-
-        # LAW_LEVEL: 0 = none, 1 = SO only, 2 = SO + GI
-        # Note: GI coverage without SO is theoretically possible but
-        # does not occur in this dataset — all GI adopters had SO first
-        if has_so == 0:
-            law_level = 0
-        elif has_gi == 1:
-            law_level = 2
-        else:
-            law_level = 1
-
-        panel_rows.append({
-            "State":         state,
-            "Year":          year,
-            "HC_LAW_SO":     has_so,
-            "HC_LAW_GI":     has_gi,
-            "LAW_LEVEL":     law_level,
-            "SO_ADOPT_YEAR": so_year if so_year else "",
-            "GI_ADOPT_YEAR": gi_year if gi_year else "",
-            "Confidence":    confidence,
-            "Notes":         note,
+rows = []
+for state, (so, gi, repeal, conf, note) in sorted(LAWS.items()):
+    for y in YEARS:
+        has_so, has_gi = covered(so, repeal, y), covered(gi, repeal, y)
+        rows.append({
+            "State": state, "Year": y,
+            "HC_LAW_SO": has_so, "HC_LAW_GI": has_gi,
+            "LAW_LEVEL": 2 if (has_so and has_gi) else 1 if has_so else 0,
+            "SO_ADOPT_YEAR": so or "", "GI_ADOPT_YEAR": gi or "",
+            "Confidence": conf, "Notes": note,
         })
 
-# ─── Write ────────────────────────────────────────────────────────────────────
-FIELDNAMES = ["State", "Year", "HC_LAW_SO", "HC_LAW_GI", "LAW_LEVEL",
-              "SO_ADOPT_YEAR", "GI_ADOPT_YEAR", "Confidence", "Notes"]
+with open(OUT, "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+    w.writeheader()
+    w.writerows(rows)
 
-with open(PANEL_PATH, "w", newline="", encoding="utf-8") as f:
-    writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
-    writer.writeheader()
-    writer.writerows(panel_rows)
-
-# ─── Summary ─────────────────────────────────────────────────────────────────
-from collections import Counter
-
-ll_counts = Counter(r["LAW_LEVEL"] for r in panel_rows)
-conf_counts = Counter(r["Confidence"] for r in panel_rows)
-
-print(f"✓ Saved {len(panel_rows):,} rows → {PANEL_PATH}")
-print(f"  States: {len(ALL_STATES)}  |  Years: {YEARS[0]}–{YEARS[-1]}")
-print(f"\nLAW_LEVEL distribution across all state-years:")
-for lv in sorted(ll_counts):
-    label = {0: "No coverage      ", 1: "SO only          ", 2: "SO + GI          "}[int(lv)]
-    pct = ll_counts[lv] / len(panel_rows) * 100
-    print(f"  Level {lv} ({label}): {ll_counts[lv]:>5} rows  ({pct:.1f}%)")
-
-print(f"\nConfidence distribution:")
-for c, n in sorted(conf_counts.items(), key=lambda x: x[0]):
-    print(f"  {c:<20}: {n:>5} rows")
-
-print(f"\nState adoption summary (HC law SO coverage):")
-print(f"  {'State':<28} {'SO Year':>8}  {'GI Year':>8}  {'Conf'}")
-print(f"  {'-'*60}")
-for state in ALL_STATES:
-    so = so_years.get(state)
-    gi = gi_years.get(state)
-    so_yr  = str(so[0]) if so else "—"
-    gi_yr  = str(gi[0]) if gi else "—"
-    conf   = so[1] if so else "HIGH"
-    print(f"  {state:<28} {so_yr:>8}  {gi_yr:>8}  {conf}")
-
-print(f"\nNote: Utah is listed as no SO coverage (conservative — see MEDIUM note in laws CSV).")
-print(f"      Verify Utah § 76-3-203.14 (SB 103, 2019) against MAP before analysis.")
+lvl24 = [r["LAW_LEVEL"] for r in rows if r["Year"] == 2024]
+print(f"✓ Saved {len(rows):,} rows → {OUT.relative_to(ROOT)}")
+print(f"  2024: SO+GI={lvl24.count(2)}  SO only={lvl24.count(1)}  none={lvl24.count(0)}")

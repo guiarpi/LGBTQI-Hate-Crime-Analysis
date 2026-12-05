@@ -1297,10 +1297,10 @@
         <calculation class='tableau' formula='IF [Parameters].[Parameter 3167800453713923] = &quot;Per 100K Total Pop&quot;&#10;THEN [RATE_PER_100K_TOTAL]&#10;ELSE [RATE_PER_100K_LGBT]&#10;END' />
       </column>
       <column caption='[Violent Pct Label]' datatype='string' name='[Calculation_3167800454807559]' role='dimension' type='nominal'>
-        <calculation class='tableau' formula='STR(ROUND([VIOLENT_PCT] * 100, 1)) + &quot;%&quot;' />
+        <calculation class='tableau' formula='STR(ROUND([VIOLENT_PCT], 1)) + &quot;%&quot;' />
       </column>
       <column caption='[Rate Availability Flag]' datatype='string' name='[Calculation_3167800454860808]' role='dimension' type='nominal'>
-        <calculation class='tableau' formula='IF [Parameters].[Parameter 3167800453713923] = &quot;Track 2 — Per 100K LGBT Pop (2012+)&quot;&#10;   AND YEAR([DATA_YEAR]) &lt; 2012&#10;THEN &quot;⚠ No LGBT pop data pre-2012&quot;&#10;ELSE &quot;&quot;&#10;END' />
+        <calculation class='tableau' formula='IF [Parameters].[Parameter 3167800453713923] = &quot;Per 100K LGBT Pop (2012+)&quot;&#10;   AND YEAR([DATA_YEAR]) &lt; 2012&#10;THEN &quot;⚠ No LGBT pop data pre-2012&quot;&#10;ELSE &quot;&quot;&#10;END' />
       </column>
       <column caption='[In Selected Year]' datatype='boolean' name='[Calculation_3167800454901769]' role='dimension' type='nominal'>
         <calculation class='tableau' formula='YEAR([DATA_YEAR]) = [Parameters].[Parameter 3167800450805760]' />
@@ -1311,7 +1311,7 @@
         </calculation>
       </column>
       <column caption='[Gini Tier]' datatype='string' name='[Calculation_3167800455831563]' role='dimension' type='nominal'>
-        <calculation class='tableau' formula='IF [GINI_COEFFICIENT] &lt; 0.45 THEN &quot;Low Inequality&quot;&#10;ELSEIF [GINI_COEFFICIENT] &lt; 0.50 THEN &quot;Medium Inequality&quot;&#10;ELSE &quot;High Inequality&quot;&#10;END' />
+        <calculation class='tableau' formula='IF [GINI_COEFFICIENT] &lt; 0.575 THEN &quot;Low Inequality&quot;&#10;ELSEIF [GINI_COEFFICIENT] &lt; 0.605 THEN &quot;Medium Inequality&quot;&#10;ELSE &quot;High Inequality&quot;&#10;END' />
       </column>
       <column caption='[Violent Share]' datatype='real' name='[Calculation_3167800464904209]' role='measure' type='quantitative'>
         <calculation class='tableau' formula='SUM([VIOLENT_COUNT]) / SUM([INCIDENTS])' />
@@ -1805,7 +1805,7 @@
               <calculation class='tableau' formula='IF [Parameters].[Parameter 3167800453713923] = &quot;Per 100K Total Pop&quot;&#10;THEN [RATE_PER_100K_TOTAL]&#10;ELSE [RATE_PER_100K_LGBT]&#10;END' />
             </column>
             <column caption='[Rate Availability Flag]' datatype='string' name='[Calculation_3167800454860808]' role='dimension' type='nominal'>
-              <calculation class='tableau' formula='IF [Parameters].[Parameter 3167800453713923] = &quot;Track 2 — Per 100K LGBT Pop (2012+)&quot;&#10;   AND YEAR([DATA_YEAR]) &lt; 2012&#10;THEN &quot;⚠ No LGBT pop data pre-2012&quot;&#10;ELSE &quot;&quot;&#10;END' />
+              <calculation class='tableau' formula='IF [Parameters].[Parameter 3167800453713923] = &quot;Per 100K LGBT Pop (2012+)&quot;&#10;   AND YEAR([DATA_YEAR]) &lt; 2012&#10;THEN &quot;⚠ No LGBT pop data pre-2012&quot;&#10;ELSE &quot;&quot;&#10;END' />
             </column>
             <column caption='Data Year' datatype='date' name='[DATA_YEAR]' role='dimension' type='quantitative' />
             <column caption='Incidents' datatype='integer' name='[INCIDENTS]' role='measure' type='quantitative' />

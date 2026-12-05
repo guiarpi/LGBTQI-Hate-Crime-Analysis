@@ -1,0 +1,1684 @@
+State,Year,Gini_Frank
+Alabama,1991,0.5575
+Alabama,1992,0.558
+Alabama,1993,0.5512
+Alabama,1994,0.552
+Alabama,1995,0.5565
+Alabama,1996,0.5766
+Alabama,1997,0.5579
+Alabama,1998,0.5637
+Alabama,1999,0.5636
+Alabama,2000,0.5627
+Alabama,2001,0.557
+Alabama,2002,0.5607
+Alabama,2003,0.5815
+Alabama,2004,0.6063
+Alabama,2005,0.6291
+Alabama,2006,0.6335
+Alabama,2007,0.6336
+Alabama,2008,0.6291
+Alabama,2009,0.6153
+Alabama,2010,0.5914
+Alabama,2011,0.5885
+Alabama,2012,0.5928
+Alabama,2013,0.5796
+Alabama,2014,0.5815
+Alabama,2015,0.5861
+Alabama,2016,0.5865
+Alabama,2017,0.5886
+Alabama,2018,0.5853
+Alabama,2019,0.5864
+Alabama,2020,0.611
+Alabama,2021,0.6175
+Alabama,2022,0.5898
+Alabama,2023,0.5776
+Alaska,1991,0.6646
+Alaska,1992,0.6878
+Alaska,1993,0.667
+Alaska,1994,0.6668
+Alaska,1995,0.6712
+Alaska,1996,0.6676
+Alaska,1997,0.6066
+Alaska,1998,0.589
+Alaska,1999,0.582
+Alaska,2000,0.5748
+Alaska,2001,0.5651
+Alaska,2002,0.5717
+Alaska,2003,0.5811
+Alaska,2004,0.5904
+Alaska,2005,0.5891
+Alaska,2006,0.587
+Alaska,2007,0.5745
+Alaska,2008,0.5746
+Alaska,2009,0.567
+Alaska,2010,0.5642
+Alaska,2011,0.5668
+Alaska,2012,0.573
+Alaska,2013,0.5594
+Alaska,2014,0.5597
+Alaska,2015,0.5615
+Alaska,2016,0.5624
+Alaska,2017,0.5638
+Alaska,2018,0.5589
+Alaska,2019,0.5733
+Alaska,2020,0.584
+Alaska,2021,0.5843
+Alaska,2022,0.5538
+Alaska,2023,0.5508
+Arizona,1991,0.5801
+Arizona,1992,0.5782
+Arizona,1993,0.5659
+Arizona,1994,0.5608
+Arizona,1995,0.5644
+Arizona,1996,0.5811
+Arizona,1997,0.5681
+Arizona,1998,0.5737
+Arizona,1999,0.5744
+Arizona,2000,0.5763
+Arizona,2001,0.5587
+Arizona,2002,0.5575
+Arizona,2003,0.5646
+Arizona,2004,0.5772
+Arizona,2005,0.5907
+Arizona,2006,0.5996
+Arizona,2007,0.6049
+Arizona,2008,0.6045
+Arizona,2009,0.6083
+Arizona,2010,0.6179
+Arizona,2011,0.6242
+Arizona,2012,0.6227
+Arizona,2013,0.6191
+Arizona,2014,0.6185
+Arizona,2015,0.6188
+Arizona,2016,0.6133
+Arizona,2017,0.6163
+Arizona,2018,0.6119
+Arizona,2019,0.6113
+Arizona,2020,0.6344
+Arizona,2021,0.6385
+Arizona,2022,0.6097
+Arizona,2023,0.6008
+Arkansas,1991,0.5641
+Arkansas,1992,0.5653
+Arkansas,1993,0.5513
+Arkansas,1994,0.5521
+Arkansas,1995,0.552
+Arkansas,1996,0.5723
+Arkansas,1997,0.5534
+Arkansas,1998,0.5613
+Arkansas,1999,0.5618
+Arkansas,2000,0.5579
+Arkansas,2001,0.5576
+Arkansas,2002,0.5647
+Arkansas,2003,0.5927
+Arkansas,2004,0.6197
+Arkansas,2005,0.6431
+Arkansas,2006,0.653
+Arkansas,2007,0.6546
+Arkansas,2008,0.6536
+Arkansas,2009,0.626
+Arkansas,2010,0.5887
+Arkansas,2011,0.6108
+Arkansas,2012,0.6115
+Arkansas,2013,0.5977
+Arkansas,2014,0.6059
+Arkansas,2015,0.6103
+Arkansas,2016,0.6168
+Arkansas,2017,0.6283
+Arkansas,2018,0.6192
+Arkansas,2019,0.6104
+Arkansas,2020,0.6456
+Arkansas,2021,0.6653
+Arkansas,2022,0.6142
+Arkansas,2023,0.6125
+California,1991,0.5997
+California,1992,0.614
+California,1993,0.6008
+California,1994,0.5976
+California,1995,0.6092
+California,1996,0.6263
+California,1997,0.619
+California,1998,0.6219
+California,1999,0.6387
+California,2000,0.6547
+California,2001,0.6175
+California,2002,0.6062
+California,2003,0.6016
+California,2004,0.6086
+California,2005,0.6171
+California,2006,0.6307
+California,2007,0.6355
+California,2008,0.6323
+California,2009,0.6398
+California,2010,0.6669
+California,2011,0.6707
+California,2012,0.687
+California,2013,0.6703
+California,2014,0.6783
+California,2015,0.6753
+California,2016,0.6685
+California,2017,0.6719
+California,2018,0.6676
+California,2019,0.6658
+California,2020,0.6946
+California,2021,0.6927
+California,2022,0.6588
+California,2023,0.6436
+Colorado,1991,0.579
+Colorado,1992,0.5828
+Colorado,1993,0.5677
+Colorado,1994,0.565
+Colorado,1995,0.5679
+Colorado,1996,0.5813
+Colorado,1997,0.5756
+Colorado,1998,0.5868
+Colorado,1999,0.5964
+Colorado,2000,0.6055
+Colorado,2001,0.5813
+Colorado,2002,0.5713
+Colorado,2003,0.5657
+Colorado,2004,0.5713
+Colorado,2005,0.5805
+Colorado,2006,0.5915
+Colorado,2007,0.5942
+Colorado,2008,0.5887
+Colorado,2009,0.5927
+Colorado,2010,0.6096
+Colorado,2011,0.6207
+Colorado,2012,0.6304
+Colorado,2013,0.6144
+Colorado,2014,0.6195
+Colorado,2015,0.6143
+Colorado,2016,0.615
+Colorado,2017,0.6154
+Colorado,2018,0.615
+Colorado,2019,0.6167
+Colorado,2020,0.6392
+Colorado,2021,0.6464
+Colorado,2022,0.6132
+Colorado,2023,0.6095
+Connecticut,1991,0.5761
+Connecticut,1992,0.5933
+Connecticut,1993,0.5937
+Connecticut,1994,0.5873
+Connecticut,1995,0.5994
+Connecticut,1996,0.6214
+Connecticut,1997,0.6287
+Connecticut,1998,0.6423
+Connecticut,1999,0.6438
+Connecticut,2000,0.6557
+Connecticut,2001,0.6458
+Connecticut,2002,0.625
+Connecticut,2003,0.608
+Connecticut,2004,0.6075
+Connecticut,2005,0.6123
+Connecticut,2006,0.6341
+Connecticut,2007,0.6379
+Connecticut,2008,0.6351
+Connecticut,2009,0.64
+Connecticut,2010,0.675
+Connecticut,2011,0.675
+Connecticut,2012,0.6952
+Connecticut,2013,0.68
+Connecticut,2014,0.6838
+Connecticut,2015,0.6812
+Connecticut,2016,0.6712
+Connecticut,2017,0.6808
+Connecticut,2018,0.6729
+Connecticut,2019,0.6682
+Connecticut,2020,0.6899
+Connecticut,2021,0.7007
+Connecticut,2022,0.669
+Connecticut,2023,0.6543
+Delaware,1991,0.5295
+Delaware,1992,0.5373
+Delaware,1993,0.5313
+Delaware,1994,0.5324
+Delaware,1995,0.5389
+Delaware,1996,0.5569
+Delaware,1997,0.5539
+Delaware,1998,0.5537
+Delaware,1999,0.5617
+Delaware,2000,0.5624
+Delaware,2001,0.5467
+Delaware,2002,0.5403
+Delaware,2003,0.5396
+Delaware,2004,0.5505
+Delaware,2005,0.5587
+Delaware,2006,0.5628
+Delaware,2007,0.56
+Delaware,2008,0.5579
+Delaware,2009,0.5573
+Delaware,2010,0.5553
+Delaware,2011,0.5638
+Delaware,2012,0.5804
+Delaware,2013,0.5689
+Delaware,2014,0.5729
+Delaware,2015,0.5761
+Delaware,2016,0.5687
+Delaware,2017,0.5726
+Delaware,2018,0.5734
+Delaware,2019,0.5731
+Delaware,2020,0.5843
+Delaware,2021,0.5908
+Delaware,2022,0.5702
+Delaware,2023,0.5594
+District of Columbia,1991,0.6093
+District of Columbia,1992,0.6124
+District of Columbia,1993,0.5898
+District of Columbia,1994,0.6047
+District of Columbia,1995,0.5953
+District of Columbia,1996,0.619
+District of Columbia,1997,0.6143
+District of Columbia,1998,0.6288
+District of Columbia,1999,0.5617
+District of Columbia,2000,0.6447
+District of Columbia,2001,0.6208
+District of Columbia,2002,0.6107
+District of Columbia,2003,0.6007
+District of Columbia,2004,0.6008
+District of Columbia,2005,0.6024
+District of Columbia,2006,0.6138
+District of Columbia,2007,0.613
+District of Columbia,2008,0.6121
+District of Columbia,2009,0.6181
+District of Columbia,2010,0.6433
+District of Columbia,2011,0.6374
+District of Columbia,2012,0.6646
+District of Columbia,2013,0.6383
+District of Columbia,2014,0.6423
+District of Columbia,2015,0.6483
+District of Columbia,2016,0.6498
+District of Columbia,2017,0.6517
+District of Columbia,2018,0.649
+District of Columbia,2019,0.6641
+District of Columbia,2020,0.6881
+District of Columbia,2021,0.6817
+District of Columbia,2022,0.6598
+District of Columbia,2023,0.6526
+Florida,1991,0.6006
+Florida,1992,0.6173
+Florida,1993,0.6035
+Florida,1994,0.6028
+Florida,1995,0.605
+Florida,1996,0.627
+Florida,1997,0.6167
+Florida,1998,0.6212
+Florida,1999,0.6239
+Florida,2000,0.6279
+Florida,2001,0.616
+Florida,2002,0.6131
+Florida,2003,0.626
+Florida,2004,0.6469
+Florida,2005,0.6671
+Florida,2006,0.6776
+Florida,2007,0.6859
+Florida,2008,0.6851
+Florida,2009,0.6836
+Florida,2010,0.6816
+Florida,2011,0.6852
+Florida,2012,0.7114
+Florida,2013,0.6926
+Florida,2014,0.6973
+Florida,2015,0.6979
+Florida,2016,0.6667
+Florida,2017,0.72
+Florida,2018,0.6931
+Florida,2019,0.6976
+Florida,2020,0.7327
+Florida,2021,0.715
+Florida,2022,0.7097
+Florida,2023,0.682
+Georgia,1991,0.5639
+Georgia,1992,0.5724
+Georgia,1993,0.5622
+Georgia,1994,0.5588
+Georgia,1995,0.5644
+Georgia,1996,0.5811
+Georgia,1997,0.5719
+Georgia,1998,0.5794
+Georgia,1999,0.5874
+Georgia,2000,0.588
+Georgia,2001,0.5751
+Georgia,2002,0.5734
+Georgia,2003,0.5815
+Georgia,2004,0.5987
+Georgia,2005,0.6167
+Georgia,2006,0.6306
+Georgia,2007,0.6375
+Georgia,2008,0.6486
+Georgia,2009,0.6456
+Georgia,2010,0.632
+Georgia,2011,0.6359
+Georgia,2012,0.6305
+Georgia,2013,0.6263
+Georgia,2014,0.6301
+Georgia,2015,0.6297
+Georgia,2016,0.6209
+Georgia,2017,0.6367
+Georgia,2018,0.6292
+Georgia,2019,0.6294
+Georgia,2020,0.6453
+Georgia,2021,0.6613
+Georgia,2022,0.6298
+Georgia,2023,0.6125
+Hawaii,1991,0.5553
+Hawaii,1992,0.5553
+Hawaii,1993,0.542
+Hawaii,1994,0.5473
+Hawaii,1995,0.5326
+Hawaii,1996,0.5497
+Hawaii,1997,0.5405
+Hawaii,1998,0.558
+Hawaii,1999,0.5605
+Hawaii,2000,0.5636
+Hawaii,2001,0.547
+Hawaii,2002,0.5447
+Hawaii,2003,0.5531
+Hawaii,2004,0.5665
+Hawaii,2005,0.5767
+Hawaii,2006,0.5802
+Hawaii,2007,0.5769
+Hawaii,2008,0.5769
+Hawaii,2009,0.5711
+Hawaii,2010,0.565
+Hawaii,2011,0.5664
+Hawaii,2012,0.5762
+Hawaii,2013,0.5658
+Hawaii,2014,0.5692
+Hawaii,2015,0.571
+Hawaii,2016,0.5717
+Hawaii,2017,0.5773
+Hawaii,2018,0.5657
+Hawaii,2019,0.5698
+Hawaii,2020,0.5956
+Hawaii,2021,0.6038
+Hawaii,2022,0.5868
+Hawaii,2023,0.5615
+Idaho,1991,0.5716
+Idaho,1992,0.5719
+Idaho,1993,0.5594
+Idaho,1994,0.5582
+Idaho,1995,0.5629
+Idaho,1996,0.5847
+Idaho,1997,0.5665
+Idaho,1998,0.5747
+Idaho,1999,0.5861
+Idaho,2000,0.5889
+Idaho,2001,0.5687
+Idaho,2002,0.5726
+Idaho,2003,0.5906
+Idaho,2004,0.6113
+Idaho,2005,0.6295
+Idaho,2006,0.6328
+Idaho,2007,0.641
+Idaho,2008,0.6318
+Idaho,2009,0.6306
+Idaho,2010,0.6291
+Idaho,2011,0.629
+Idaho,2012,0.6448
+Idaho,2013,0.6224
+Idaho,2014,0.6136
+Idaho,2015,0.6201
+Idaho,2016,0.6168
+Idaho,2017,0.6111
+Idaho,2018,0.6109
+Idaho,2019,0.6091
+Idaho,2020,0.6377
+Idaho,2021,0.6414
+Idaho,2022,0.6039
+Idaho,2023,0.5872
+Illinois,1991,0.5686
+Illinois,1992,0.58
+Illinois,1993,0.5682
+Illinois,1994,0.5692
+Illinois,1995,0.5739
+Illinois,1996,0.5909
+Illinois,1997,0.5871
+Illinois,1998,0.5962
+Illinois,1999,0.6016
+Illinois,2000,0.6045
+Illinois,2001,0.5886
+Illinois,2002,0.5837
+Illinois,2003,0.5822
+Illinois,2004,0.5885
+Illinois,2005,0.599
+Illinois,2006,0.6129
+Illinois,2007,0.6182
+Illinois,2008,0.6163
+Illinois,2009,0.6145
+Illinois,2010,0.6205
+Illinois,2011,0.629
+Illinois,2012,0.6409
+Illinois,2013,0.6268
+Illinois,2014,0.632
+Illinois,2015,0.6337
+Illinois,2016,0.6259
+Illinois,2017,0.6268
+Illinois,2018,0.6328
+Illinois,2019,0.6227
+Illinois,2020,0.6426
+Illinois,2021,0.6527
+Illinois,2022,0.6193
+Illinois,2023,0.6095
+Indiana,1991,0.5388
+Indiana,1992,0.5431
+Indiana,1993,0.5402
+Indiana,1994,0.5384
+Indiana,1995,0.5387
+Indiana,1996,0.5551
+Indiana,1997,0.5412
+Indiana,1998,0.5522
+Indiana,1999,0.5515
+Indiana,2000,0.5501
+Indiana,2001,0.5362
+Indiana,2002,0.5401
+Indiana,2003,0.5495
+Indiana,2004,0.5626
+Indiana,2005,0.5784
+Indiana,2006,0.5877
+Indiana,2007,0.594
+Indiana,2008,0.5964
+Indiana,2009,0.5883
+Indiana,2010,0.5679
+Indiana,2011,0.5788
+Indiana,2012,0.5818
+Indiana,2013,0.5738
+Indiana,2014,0.577
+Indiana,2015,0.579
+Indiana,2016,0.5782
+Indiana,2017,0.5781
+Indiana,2018,0.5764
+Indiana,2019,0.5766
+Indiana,2020,0.5976
+Indiana,2021,0.601
+Indiana,2022,0.5805
+Indiana,2023,0.5688
+Iowa,1991,0.5524
+Iowa,1992,0.55
+Iowa,1993,0.5382
+Iowa,1994,0.539
+Iowa,1995,0.5334
+Iowa,1996,0.5494
+Iowa,1997,0.5395
+Iowa,1998,0.5417
+Iowa,1999,0.5413
+Iowa,2000,0.5336
+Iowa,2001,0.5315
+Iowa,2002,0.5314
+Iowa,2003,0.5395
+Iowa,2004,0.5485
+Iowa,2005,0.5603
+Iowa,2006,0.5642
+Iowa,2007,0.5652
+Iowa,2008,0.5619
+Iowa,2009,0.5558
+Iowa,2010,0.5492
+Iowa,2011,0.5554
+Iowa,2012,0.5698
+Iowa,2013,0.5545
+Iowa,2014,0.5584
+Iowa,2015,0.564
+Iowa,2016,0.561
+Iowa,2017,0.5661
+Iowa,2018,0.5628
+Iowa,2019,0.5612
+Iowa,2020,0.5847
+Iowa,2021,0.5728
+Iowa,2022,0.5616
+Iowa,2023,0.5516
+Kansas,1991,0.5625
+Kansas,1992,0.5626
+Kansas,1993,0.5494
+Kansas,1994,0.5464
+Kansas,1995,0.5532
+Kansas,1996,0.5663
+Kansas,1997,0.5554
+Kansas,1998,0.5565
+Kansas,1999,0.5661
+Kansas,2000,0.566
+Kansas,2001,0.5539
+Kansas,2002,0.5576
+Kansas,2003,0.5671
+Kansas,2004,0.5787
+Kansas,2005,0.5921
+Kansas,2006,0.5954
+Kansas,2007,0.5989
+Kansas,2008,0.5964
+Kansas,2009,0.596
+Kansas,2010,0.5914
+Kansas,2011,0.5962
+Kansas,2012,0.6117
+Kansas,2013,0.5977
+Kansas,2014,0.6033
+Kansas,2015,0.603
+Kansas,2016,0.6041
+Kansas,2017,0.6013
+Kansas,2018,0.6035
+Kansas,2019,0.6009
+Kansas,2020,0.6241
+Kansas,2021,0.6244
+Kansas,2022,0.5939
+Kansas,2023,0.5815
+Kentucky,1991,0.5552
+Kentucky,1992,0.5546
+Kentucky,1993,0.5515
+Kentucky,1994,0.548
+Kentucky,1995,0.5526
+Kentucky,1996,0.5694
+Kentucky,1997,0.5497
+Kentucky,1998,0.5541
+Kentucky,1999,0.5589
+Kentucky,2000,0.5561
+Kentucky,2001,0.5444
+Kentucky,2002,0.5514
+Kentucky,2003,0.5714
+Kentucky,2004,0.5912
+Kentucky,2005,0.6083
+Kentucky,2006,0.6119
+Kentucky,2007,0.6138
+Kentucky,2008,0.6116
+Kentucky,2009,0.5973
+Kentucky,2010,0.5721
+Kentucky,2011,0.5744
+Kentucky,2012,0.58
+Kentucky,2013,0.5735
+Kentucky,2014,0.5793
+Kentucky,2015,0.5817
+Kentucky,2016,0.5811
+Kentucky,2017,0.5776
+Kentucky,2018,0.5832
+Kentucky,2019,0.5912
+Kentucky,2020,0.6009
+Kentucky,2021,0.6002
+Kentucky,2022,0.5763
+Kentucky,2023,0.5621
+Louisiana,1991,0.5903
+Louisiana,1992,0.5865
+Louisiana,1993,0.5792
+Louisiana,1994,0.5742
+Louisiana,1995,0.5784
+Louisiana,1996,0.6008
+Louisiana,1997,0.5768
+Louisiana,1998,0.5749
+Louisiana,1999,0.5744
+Louisiana,2000,0.5763
+Louisiana,2001,0.5672
+Louisiana,2002,0.5758
+Louisiana,2003,0.6027
+Louisiana,2004,0.6306
+Louisiana,2005,0.6622
+Louisiana,2006,0.6628
+Louisiana,2007,0.666
+Louisiana,2008,0.6498
+Louisiana,2009,0.6403
+Louisiana,2010,0.6209
+Louisiana,2011,0.5938
+Louisiana,2012,0.6384
+Louisiana,2013,0.6172
+Louisiana,2014,0.6243
+Louisiana,2015,0.6173
+Louisiana,2016,0.6277
+Louisiana,2017,0.6273
+Louisiana,2018,0.6301
+Louisiana,2019,0.6404
+Louisiana,2020,0.6335
+Louisiana,2021,0.6761
+Louisiana,2022,0.6223
+Louisiana,2023,0.6033
+Maine,1991,0.531
+Maine,1992,0.5326
+Maine,1993,0.5331
+Maine,1994,0.5327
+Maine,1995,0.5325
+Maine,1996,0.5543
+Maine,1997,0.5372
+Maine,1998,0.5624
+Maine,1999,0.5487
+Maine,2000,0.5526
+Maine,2001,0.5358
+Maine,2002,0.5376
+Maine,2003,0.5512
+Maine,2004,0.5673
+Maine,2005,0.5845
+Maine,2006,0.5894
+Maine,2007,0.5877
+Maine,2008,0.5849
+Maine,2009,0.5717
+Maine,2010,0.5514
+Maine,2011,0.5592
+Maine,2012,0.5636
+Maine,2013,0.5557
+Maine,2014,0.5594
+Maine,2015,0.5597
+Maine,2016,0.562
+Maine,2017,0.5618
+Maine,2018,0.557
+Maine,2019,0.5585
+Maine,2020,0.576
+Maine,2021,0.5882
+Maine,2022,0.5657
+Maine,2023,0.5629
+Maryland,1991,0.5371
+Maryland,1992,0.5459
+Maryland,1993,0.5388
+Maryland,1994,0.5395
+Maryland,1995,0.5439
+Maryland,1996,0.563
+Maryland,1997,0.5539
+Maryland,1998,0.5633
+Maryland,1999,0.5706
+Maryland,2000,0.5756
+Maryland,2001,0.5591
+Maryland,2002,0.5473
+Maryland,2003,0.5359
+Maryland,2004,0.536
+Maryland,2005,0.5398
+Maryland,2006,0.5524
+Maryland,2007,0.5541
+Maryland,2008,0.5528
+Maryland,2009,0.5565
+Maryland,2010,0.574
+Maryland,2011,0.5807
+Maryland,2012,0.5942
+Maryland,2013,0.5882
+Maryland,2014,0.5922
+Maryland,2015,0.5925
+Maryland,2016,0.5912
+Maryland,2017,0.5919
+Maryland,2018,0.5908
+Maryland,2019,0.5929
+Maryland,2020,0.6106
+Maryland,2021,0.6194
+Maryland,2022,0.5937
+Maryland,2023,0.5861
+Massachusetts,1991,0.5613
+Massachusetts,1992,0.5706
+Massachusetts,1993,0.5695
+Massachusetts,1994,0.5688
+Massachusetts,1995,0.5771
+Massachusetts,1996,0.5911
+Massachusetts,1997,0.5913
+Massachusetts,1998,0.6017
+Massachusetts,1999,0.6146
+Massachusetts,2000,0.6373
+Massachusetts,2001,0.6002
+Massachusetts,2002,0.5837
+Massachusetts,2003,0.5717
+Massachusetts,2004,0.574
+Massachusetts,2005,0.5811
+Massachusetts,2006,0.5969
+Massachusetts,2007,0.5991
+Massachusetts,2008,0.5968
+Massachusetts,2009,0.6028
+Massachusetts,2010,0.6295
+Massachusetts,2011,0.6366
+Massachusetts,2012,0.6478
+Massachusetts,2013,0.6392
+Massachusetts,2014,0.6481
+Massachusetts,2015,0.6466
+Massachusetts,2016,0.6391
+Massachusetts,2017,0.6491
+Massachusetts,2018,0.6462
+Massachusetts,2019,0.6431
+Massachusetts,2020,0.654
+Massachusetts,2021,0.6804
+Massachusetts,2022,0.6425
+Massachusetts,2023,0.6276
+Michigan,1991,0.5466
+Michigan,1992,0.5501
+Michigan,1993,0.5483
+Michigan,1994,0.5515
+Michigan,1995,0.5533
+Michigan,1996,0.5679
+Michigan,1997,0.5571
+Michigan,1998,0.5629
+Michigan,1999,0.5661
+Michigan,2000,0.5623
+Michigan,2001,0.5486
+Michigan,2002,0.5505
+Michigan,2003,0.5564
+Michigan,2004,0.5675
+Michigan,2005,0.5827
+Michigan,2006,0.5946
+Michigan,2007,0.6055
+Michigan,2008,0.6112
+Michigan,2009,0.6097
+Michigan,2010,0.5973
+Michigan,2011,0.6045
+Michigan,2012,0.6183
+Michigan,2013,0.6092
+Michigan,2014,0.6073
+Michigan,2015,0.6063
+Michigan,2016,0.6096
+Michigan,2017,0.6063
+Michigan,2018,0.6067
+Michigan,2019,0.5979
+Michigan,2020,0.6108
+Michigan,2021,0.6188
+Michigan,2022,0.5999
+Michigan,2023,0.5913
+Minnesota,1991,0.5494
+Minnesota,1992,0.5603
+Minnesota,1993,0.5486
+Minnesota,1994,0.5448
+Minnesota,1995,0.5496
+Minnesota,1996,0.5692
+Minnesota,1997,0.5572
+Minnesota,1998,0.5635
+Minnesota,1999,0.5636
+Minnesota,2000,0.5686
+Minnesota,2001,0.5561
+Minnesota,2002,0.5499
+Minnesota,2003,0.5455
+Minnesota,2004,0.5499
+Minnesota,2005,0.5619
+Minnesota,2006,0.5757
+Minnesota,2007,0.581
+Minnesota,2008,0.5767
+Minnesota,2009,0.5785
+Minnesota,2010,0.5899
+Minnesota,2011,0.5905
+Minnesota,2012,0.6024
+Minnesota,2013,0.5884
+Minnesota,2014,0.595
+Minnesota,2015,0.594
+Minnesota,2016,0.5902
+Minnesota,2017,0.5888
+Minnesota,2018,0.5878
+Minnesota,2019,0.5852
+Minnesota,2020,0.6001
+Minnesota,2021,0.6034
+Minnesota,2022,0.5798
+Minnesota,2023,0.5712
+Mississippi,1991,0.5723
+Mississippi,1992,0.5681
+Mississippi,1993,0.566
+Mississippi,1994,0.5553
+Mississippi,1995,0.5571
+Mississippi,1996,0.5811
+Mississippi,1997,0.5569
+Mississippi,1998,0.5597
+Mississippi,1999,0.5536
+Mississippi,2000,0.5571
+Mississippi,2001,0.5516
+Mississippi,2002,0.5643
+Mississippi,2003,0.601
+Mississippi,2004,0.6392
+Mississippi,2005,0.6771
+Mississippi,2006,0.6881
+Mississippi,2007,0.6895
+Mississippi,2008,0.677
+Mississippi,2009,0.6477
+Mississippi,2010,0.6071
+Mississippi,2011,0.5826
+Mississippi,2012,0.5955
+Mississippi,2013,0.5827
+Mississippi,2014,0.5848
+Mississippi,2015,0.5859
+Mississippi,2016,0.5884
+Mississippi,2017,0.5876
+Mississippi,2018,0.5845
+Mississippi,2019,0.5858
+Mississippi,2020,0.601
+Mississippi,2021,0.6069
+Mississippi,2022,0.5869
+Mississippi,2023,0.5701
+Missouri,1991,0.5573
+Missouri,1992,0.5629
+Missouri,1993,0.5533
+Missouri,1994,0.5533
+Missouri,1995,0.5558
+Missouri,1996,0.5738
+Missouri,1997,0.5583
+Missouri,1998,0.5653
+Missouri,1999,0.5662
+Missouri,2000,0.5706
+Missouri,2001,0.5597
+Missouri,2002,0.5593
+Missouri,2003,0.5702
+Missouri,2004,0.5856
+Missouri,2005,0.6055
+Missouri,2006,0.6152
+Missouri,2007,0.621
+Missouri,2008,0.6155
+Missouri,2009,0.6048
+Missouri,2010,0.5895
+Missouri,2011,0.5967
+Missouri,2012,0.61
+Missouri,2013,0.5965
+Missouri,2014,0.6065
+Missouri,2015,0.6027
+Missouri,2016,0.6004
+Missouri,2017,0.6003
+Missouri,2018,0.6038
+Missouri,2019,0.6006
+Missouri,2020,0.6209
+Missouri,2021,0.6265
+Missouri,2022,0.5956
+Missouri,2023,0.5875
+Montana,1991,0.5902
+Montana,1992,0.5826
+Montana,1993,0.5824
+Montana,1994,0.576
+Montana,1995,0.5815
+Montana,1996,0.6027
+Montana,1997,0.5747
+Montana,1998,0.5927
+Montana,1999,0.5983
+Montana,2000,0.5869
+Montana,2001,0.5753
+Montana,2002,0.5956
+Montana,2003,0.6287
+Montana,2004,0.6526
+Montana,2005,0.6692
+Montana,2006,0.6585
+Montana,2007,0.6545
+Montana,2008,0.6502
+Montana,2009,0.6403
+Montana,2010,0.6126
+Montana,2011,0.6157
+Montana,2012,0.6309
+Montana,2013,0.6055
+Montana,2014,0.6121
+Montana,2015,0.6078
+Montana,2016,0.6081
+Montana,2017,0.6106
+Montana,2018,0.6078
+Montana,2019,0.6199
+Montana,2020,0.6389
+Montana,2021,0.6421
+Montana,2022,0.6327
+Montana,2023,0.6023
+Nebraska,1991,0.5695
+Nebraska,1992,0.5658
+Nebraska,1993,0.5534
+Nebraska,1994,0.5564
+Nebraska,1995,0.5598
+Nebraska,1996,0.58
+Nebraska,1997,0.5647
+Nebraska,1998,0.5777
+Nebraska,1999,0.574
+Nebraska,2000,0.5825
+Nebraska,2001,0.5663
+Nebraska,2002,0.5704
+Nebraska,2003,0.5805
+Nebraska,2004,0.5892
+Nebraska,2005,0.6009
+Nebraska,2006,0.6083
+Nebraska,2007,0.6073
+Nebraska,2008,0.6003
+Nebraska,2009,0.5888
+Nebraska,2010,0.5845
+Nebraska,2011,0.5798
+Nebraska,2012,0.602
+Nebraska,2013,0.5826
+Nebraska,2014,0.592
+Nebraska,2015,0.5841
+Nebraska,2016,0.5899
+Nebraska,2017,0.5888
+Nebraska,2018,0.5872
+Nebraska,2019,0.5913
+Nebraska,2020,0.6159
+Nebraska,2021,0.6177
+Nebraska,2022,0.5902
+Nebraska,2023,0.5783
+Nevada,1991,0.5816
+Nevada,1992,0.6065
+Nevada,1993,0.5871
+Nevada,1994,0.5773
+Nevada,1995,0.5868
+Nevada,1996,0.6072
+Nevada,1997,0.5952
+Nevada,1998,0.6137
+Nevada,1999,0.6101
+Nevada,2000,0.6209
+Nevada,2001,0.604
+Nevada,2002,0.6003
+Nevada,2003,0.6045
+Nevada,2004,0.6149
+Nevada,2005,0.6262
+Nevada,2006,0.637
+Nevada,2007,0.6407
+Nevada,2008,0.632
+Nevada,2009,0.643
+Nevada,2010,0.6818
+Nevada,2011,0.6809
+Nevada,2012,0.7039
+Nevada,2013,0.6864
+Nevada,2014,0.6758
+Nevada,2015,0.6812
+Nevada,2016,0.6823
+Nevada,2017,0.6825
+Nevada,2018,0.6796
+Nevada,2019,0.6712
+Nevada,2020,0.7114
+Nevada,2021,0.7131
+Nevada,2022,0.669
+Nevada,2023,0.6536
+New Hampshire,1991,0.5513
+New Hampshire,1992,0.5551
+New Hampshire,1993,0.5562
+New Hampshire,1994,0.5468
+New Hampshire,1995,0.551
+New Hampshire,1996,0.5677
+New Hampshire,1997,0.5661
+New Hampshire,1998,0.5682
+New Hampshire,1999,0.5737
+New Hampshire,2000,0.5918
+New Hampshire,2001,0.5549
+New Hampshire,2002,0.5453
+New Hampshire,2003,0.5399
+New Hampshire,2004,0.5443
+New Hampshire,2005,0.552
+New Hampshire,2006,0.5686
+New Hampshire,2007,0.5717
+New Hampshire,2008,0.5712
+New Hampshire,2009,0.5692
+New Hampshire,2010,0.5825
+New Hampshire,2011,0.5877
+New Hampshire,2012,0.5967
+New Hampshire,2013,0.5811
+New Hampshire,2014,0.5857
+New Hampshire,2015,0.5838
+New Hampshire,2016,0.5851
+New Hampshire,2017,0.5873
+New Hampshire,2018,0.5845
+New Hampshire,2019,0.5836
+New Hampshire,2020,0.598
+New Hampshire,2021,0.6296
+New Hampshire,2022,0.5953
+New Hampshire,2023,0.5829
+New Jersey,1991,0.5574
+New Jersey,1992,0.5732
+New Jersey,1993,0.5719
+New Jersey,1994,0.567
+New Jersey,1995,0.5742
+New Jersey,1996,0.5902
+New Jersey,1997,0.5923
+New Jersey,1998,0.6017
+New Jersey,1999,0.6104
+New Jersey,2000,0.6224
+New Jersey,2001,0.6036
+New Jersey,2002,0.5908
+New Jersey,2003,0.5769
+New Jersey,2004,0.5749
+New Jersey,2005,0.5773
+New Jersey,2006,0.5922
+New Jersey,2007,0.5969
+New Jersey,2008,0.5965
+New Jersey,2009,0.6022
+New Jersey,2010,0.6233
+New Jersey,2011,0.6289
+New Jersey,2012,0.6476
+New Jersey,2013,0.6376
+New Jersey,2014,0.6424
+New Jersey,2015,0.642
+New Jersey,2016,0.6392
+New Jersey,2017,0.6432
+New Jersey,2018,0.636
+New Jersey,2019,0.6333
+New Jersey,2020,0.6478
+New Jersey,2021,0.6521
+New Jersey,2022,0.6358
+New Jersey,2023,0.6287
+New Mexico,1991,0.5783
+New Mexico,1992,0.5828
+New Mexico,1993,0.5681
+New Mexico,1994,0.5656
+New Mexico,1995,0.5657
+New Mexico,1996,0.5899
+New Mexico,1997,0.5705
+New Mexico,1998,0.5715
+New Mexico,1999,0.5766
+New Mexico,2000,0.5529
+New Mexico,2001,0.5869
+New Mexico,2002,0.5808
+New Mexico,2003,0.5993
+New Mexico,2004,0.6244
+New Mexico,2005,0.6474
+New Mexico,2006,0.6505
+New Mexico,2007,0.6533
+New Mexico,2008,0.6466
+New Mexico,2009,0.6259
+New Mexico,2010,0.5895
+New Mexico,2011,0.5885
+New Mexico,2012,0.6031
+New Mexico,2013,0.5895
+New Mexico,2014,0.5939
+New Mexico,2015,0.5883
+New Mexico,2016,0.5882
+New Mexico,2017,0.5951
+New Mexico,2018,0.5895
+New Mexico,2019,0.5964
+New Mexico,2020,0.6118
+New Mexico,2021,0.6009
+New Mexico,2022,0.5869
+New Mexico,2023,0.5742
+New York,1991,0.587
+New York,1992,0.6032
+New York,1993,0.5981
+New York,1994,0.5951
+New York,1995,0.605
+New York,1996,0.6313
+New York,1997,0.6296
+New York,1998,0.6365
+New York,1999,0.6445
+New York,2000,0.6433
+New York,2001,0.6536
+New York,2002,0.6355
+New York,2003,0.628
+New York,2004,0.635
+New York,2005,0.6465
+New York,2006,0.6646
+New York,2007,0.6686
+New York,2008,0.6647
+New York,2009,0.6642
+New York,2010,0.6841
+New York,2011,0.6915
+New York,2012,0.7084
+New York,2013,0.6995
+New York,2014,0.7105
+New York,2015,0.7066
+New York,2016,0.6978
+New York,2017,0.7112
+New York,2018,0.6951
+New York,2019,0.6898
+New York,2020,0.7073
+New York,2021,0.7166
+New York,2022,0.6855
+New York,2023,0.6642
+North Carolina,1991,0.5418
+North Carolina,1992,0.542
+North Carolina,1993,0.5395
+North Carolina,1994,0.5351
+North Carolina,1995,0.5404
+North Carolina,1996,0.5596
+North Carolina,1997,0.5488
+North Carolina,1998,0.5539
+North Carolina,1999,0.5556
+North Carolina,2000,0.5628
+North Carolina,2001,0.5496
+North Carolina,2002,0.5517
+North Carolina,2003,0.5661
+North Carolina,2004,0.5854
+North Carolina,2005,0.6021
+North Carolina,2006,0.6125
+North Carolina,2007,0.614
+North Carolina,2008,0.6145
+North Carolina,2009,0.6014
+North Carolina,2010,0.5845
+North Carolina,2011,0.5893
+North Carolina,2012,0.5984
+North Carolina,2013,0.5883
+North Carolina,2014,0.5991
+North Carolina,2015,0.6024
+North Carolina,2016,0.5973
+North Carolina,2017,0.5985
+North Carolina,2018,0.6007
+North Carolina,2019,0.5988
+North Carolina,2020,0.6188
+North Carolina,2021,0.6244
+North Carolina,2022,0.6007
+North Carolina,2023,0.5806
+North Dakota,1991,0.5671
+North Dakota,1992,0.5592
+North Dakota,1993,0.5436
+North Dakota,1994,0.5454
+North Dakota,1995,0.5529
+North Dakota,1996,0.5773
+North Dakota,1997,0.5556
+North Dakota,1998,0.5671
+North Dakota,1999,0.5541
+North Dakota,2000,0.5531
+North Dakota,2001,0.5524
+North Dakota,2002,0.5549
+North Dakota,2003,0.573
+North Dakota,2004,0.5917
+North Dakota,2005,0.6071
+North Dakota,2006,0.6093
+North Dakota,2007,0.6061
+North Dakota,2008,0.5959
+North Dakota,2009,0.5827
+North Dakota,2010,0.5739
+North Dakota,2011,0.5876
+North Dakota,2012,0.6161
+North Dakota,2013,0.5901
+North Dakota,2014,0.5945
+North Dakota,2015,0.5821
+North Dakota,2016,0.5823
+North Dakota,2017,0.6245
+North Dakota,2018,0.5845
+North Dakota,2019,0.5993
+North Dakota,2020,0.6035
+North Dakota,2021,0.6176
+North Dakota,2022,0.5831
+North Dakota,2023,0.5833
+Ohio,1991,0.5297
+Ohio,1992,0.5322
+Ohio,1993,0.5302
+Ohio,1994,0.5281
+Ohio,1995,0.5306
+Ohio,1996,0.5488
+Ohio,1997,0.535
+Ohio,1998,0.5378
+Ohio,1999,0.5411
+Ohio,2000,0.5414
+Ohio,2001,0.5287
+Ohio,2002,0.5317
+Ohio,2003,0.5435
+Ohio,2004,0.5579
+Ohio,2005,0.5729
+Ohio,2006,0.5809
+Ohio,2007,0.5838
+Ohio,2008,0.5852
+Ohio,2009,0.5758
+Ohio,2010,0.5599
+Ohio,2011,0.568
+Ohio,2012,0.5782
+Ohio,2013,0.5653
+Ohio,2014,0.573
+Ohio,2015,0.5715
+Ohio,2016,0.5698
+Ohio,2017,0.5689
+Ohio,2018,0.5704
+Ohio,2019,0.5705
+Ohio,2020,0.5855
+Ohio,2021,0.5954
+Ohio,2022,0.5705
+Ohio,2023,0.5592
+Oklahoma,1991,0.5803
+Oklahoma,1992,0.5788
+Oklahoma,1993,0.5682
+Oklahoma,1994,0.5647
+Oklahoma,1995,0.5639
+Oklahoma,1996,0.5933
+Oklahoma,1997,0.5654
+Oklahoma,1998,0.5678
+Oklahoma,1999,0.572
+Oklahoma,2000,0.5717
+Oklahoma,2001,0.565
+Oklahoma,2002,0.5705
+Oklahoma,2003,0.5942
+Oklahoma,2004,0.6172
+Oklahoma,2005,0.6368
+Oklahoma,2006,0.6399
+Oklahoma,2007,0.6389
+Oklahoma,2008,0.6313
+Oklahoma,2009,0.6138
+Oklahoma,2010,0.5927
+Oklahoma,2011,0.603
+Oklahoma,2012,0.6175
+Oklahoma,2013,0.6019
+Oklahoma,2014,0.6094
+Oklahoma,2015,0.6069
+Oklahoma,2016,0.6005
+Oklahoma,2017,0.6074
+Oklahoma,2018,0.6012
+Oklahoma,2019,0.6047
+Oklahoma,2020,0.6279
+Oklahoma,2021,0.6251
+Oklahoma,2022,0.6034
+Oklahoma,2023,0.5915
+Oregon,1991,0.5538
+Oregon,1992,0.5541
+Oregon,1993,0.5487
+Oregon,1994,0.5488
+Oregon,1995,0.55
+Oregon,1996,0.5685
+Oregon,1997,0.5582
+Oregon,1998,0.5661
+Oregon,1999,0.5669
+Oregon,2000,0.5834
+Oregon,2001,0.5584
+Oregon,2002,0.559
+Oregon,2003,0.5671
+Oregon,2004,0.5785
+Oregon,2005,0.5879
+Oregon,2006,0.5934
+Oregon,2007,0.5957
+Oregon,2008,0.5956
+Oregon,2009,0.5903
+Oregon,2010,0.5829
+Oregon,2011,0.5862
+Oregon,2012,0.5944
+Oregon,2013,0.5841
+Oregon,2014,0.5916
+Oregon,2015,0.5908
+Oregon,2016,0.5879
+Oregon,2017,0.589
+Oregon,2018,0.5845
+Oregon,2019,0.5843
+Oregon,2020,0.6065
+Oregon,2021,0.6074
+Oregon,2022,0.5782
+Oregon,2023,0.5642
+Pennsylvania,1991,0.5484
+Pennsylvania,1992,0.5534
+Pennsylvania,1993,0.5489
+Pennsylvania,1994,0.5497
+Pennsylvania,1995,0.5563
+Pennsylvania,1996,0.5769
+Pennsylvania,1997,0.5695
+Pennsylvania,1998,0.5716
+Pennsylvania,1999,0.5796
+Pennsylvania,2000,0.5795
+Pennsylvania,2001,0.5666
+Pennsylvania,2002,0.5641
+Pennsylvania,2003,0.5693
+Pennsylvania,2004,0.5811
+Pennsylvania,2005,0.5947
+Pennsylvania,2006,0.6012
+Pennsylvania,2007,0.6035
+Pennsylvania,2008,0.601
+Pennsylvania,2009,0.5975
+Pennsylvania,2010,0.5912
+Pennsylvania,2011,0.595
+Pennsylvania,2012,0.6089
+Pennsylvania,2013,0.5962
+Pennsylvania,2014,0.6043
+Pennsylvania,2015,0.6072
+Pennsylvania,2016,0.6028
+Pennsylvania,2017,0.6034
+Pennsylvania,2018,0.6025
+Pennsylvania,2019,0.6002
+Pennsylvania,2020,0.6123
+Pennsylvania,2021,0.6239
+Pennsylvania,2022,0.6018
+Pennsylvania,2023,0.5926
+Rhode Island,1991,0.5489
+Rhode Island,1992,0.5436
+Rhode Island,1993,0.5395
+Rhode Island,1994,0.5435
+Rhode Island,1995,0.5477
+Rhode Island,1996,0.5616
+Rhode Island,1997,0.557
+Rhode Island,1998,0.558
+Rhode Island,1999,0.5726
+Rhode Island,2000,0.571
+Rhode Island,2001,0.5613
+Rhode Island,2002,0.5518
+Rhode Island,2003,0.5507
+Rhode Island,2004,0.5594
+Rhode Island,2005,0.5737
+Rhode Island,2006,0.5848
+Rhode Island,2007,0.588
+Rhode Island,2008,0.5847
+Rhode Island,2009,0.5806
+Rhode Island,2010,0.5787
+Rhode Island,2011,0.5869
+Rhode Island,2012,0.5979
+Rhode Island,2013,0.5906
+Rhode Island,2014,0.5971
+Rhode Island,2015,0.5875
+Rhode Island,2016,0.5839
+Rhode Island,2017,0.5875
+Rhode Island,2018,0.5832
+Rhode Island,2019,0.5869
+Rhode Island,2020,0.5938
+Rhode Island,2021,0.5952
+Rhode Island,2022,0.5872
+Rhode Island,2023,0.5736
+South Carolina,1991,0.5437
+South Carolina,1992,0.5445
+South Carolina,1993,0.5378
+South Carolina,1994,0.5396
+South Carolina,1995,0.5437
+South Carolina,1996,0.5647
+South Carolina,1997,0.5441
+South Carolina,1998,0.5594
+South Carolina,1999,0.5545
+South Carolina,2000,0.5536
+South Carolina,2001,0.5469
+South Carolina,2002,0.5521
+South Carolina,2003,0.5744
+South Carolina,2004,0.5992
+South Carolina,2005,0.622
+South Carolina,2006,0.6302
+South Carolina,2007,0.6318
+South Carolina,2008,0.6312
+South Carolina,2009,0.6103
+South Carolina,2010,0.5761
+South Carolina,2011,0.5859
+South Carolina,2012,0.597
+South Carolina,2013,0.5844
+South Carolina,2014,0.5876
+South Carolina,2015,0.5933
+South Carolina,2016,0.5956
+South Carolina,2017,0.594
+South Carolina,2018,0.5936
+South Carolina,2019,0.598
+South Carolina,2020,0.6172
+South Carolina,2021,0.6314
+South Carolina,2022,0.6004
+South Carolina,2023,0.5863
+South Dakota,1991,0.587
+South Dakota,1992,0.5973
+South Dakota,1993,0.58
+South Dakota,1994,0.5772
+South Dakota,1995,0.5813
+South Dakota,1996,0.6038
+South Dakota,1997,0.5826
+South Dakota,1998,0.5872
+South Dakota,1999,0.5986
+South Dakota,2000,0.5786
+South Dakota,2001,0.5691
+South Dakota,2002,0.5835
+South Dakota,2003,0.6046
+South Dakota,2004,0.6184
+South Dakota,2005,0.6366
+South Dakota,2006,0.6405
+South Dakota,2007,0.6401
+South Dakota,2008,0.631
+South Dakota,2009,0.616
+South Dakota,2010,0.5993
+South Dakota,2011,0.6017
+South Dakota,2012,0.6318
+South Dakota,2013,0.6123
+South Dakota,2014,0.6111
+South Dakota,2015,0.6121
+South Dakota,2016,0.6157
+South Dakota,2017,0.6122
+South Dakota,2018,0.6177
+South Dakota,2019,0.6242
+South Dakota,2020,0.648
+South Dakota,2021,0.6359
+South Dakota,2022,0.6119
+South Dakota,2023,0.5966
+Tennessee,1991,0.5656
+Tennessee,1992,0.5697
+Tennessee,1993,0.5613
+Tennessee,1994,0.557
+Tennessee,1995,0.5611
+Tennessee,1996,0.5848
+Tennessee,1997,0.5723
+Tennessee,1998,0.5687
+Tennessee,1999,0.5726
+Tennessee,2000,0.5712
+Tennessee,2001,0.5626
+Tennessee,2002,0.5675
+Tennessee,2003,0.5846
+Tennessee,2004,0.6047
+Tennessee,2005,0.6226
+Tennessee,2006,0.6322
+Tennessee,2007,0.6368
+Tennessee,2008,0.637
+Tennessee,2009,0.6211
+Tennessee,2010,0.5952
+Tennessee,2011,0.598
+Tennessee,2012,0.6119
+Tennessee,2013,0.599
+Tennessee,2014,0.6083
+Tennessee,2015,0.609
+Tennessee,2016,0.6084
+Tennessee,2017,0.608
+Tennessee,2018,0.6105
+Tennessee,2019,0.6106
+Tennessee,2020,0.6324
+Tennessee,2021,0.6418
+Tennessee,2022,0.6121
+Tennessee,2023,0.6055
+Texas,1991,0.6178
+Texas,1992,0.6175
+Texas,1993,0.6019
+Texas,1994,0.5949
+Texas,1995,0.5966
+Texas,1996,0.6177
+Texas,1997,0.6072
+Texas,1998,0.6077
+Texas,1999,0.6118
+Texas,2000,0.6176
+Texas,2001,0.5998
+Texas,2002,0.5964
+Texas,2003,0.6064
+Texas,2004,0.6246
+Texas,2005,0.6405
+Texas,2006,0.6476
+Texas,2007,0.6488
+Texas,2008,0.6435
+Texas,2009,0.6368
+Texas,2010,0.6307
+Texas,2011,0.637
+Texas,2012,0.6535
+Texas,2013,0.6481
+Texas,2014,0.6508
+Texas,2015,0.6487
+Texas,2016,0.6347
+Texas,2017,0.6717
+Texas,2018,0.6441
+Texas,2019,0.6624
+Texas,2020,0.6767
+Texas,2021,0.6738
+Texas,2022,0.6553
+Texas,2023,0.6331
+Utah,1991,0.5637
+Utah,1992,0.5662
+Utah,1993,0.558
+Utah,1994,0.56
+Utah,1995,0.565
+Utah,1996,0.5812
+Utah,1997,0.5657
+Utah,1998,0.5623
+Utah,1999,0.5693
+Utah,2000,0.5737
+Utah,2001,0.5546
+Utah,2002,0.5619
+Utah,2003,0.5719
+Utah,2004,0.5819
+Utah,2005,0.5917
+Utah,2006,0.5969
+Utah,2007,0.5981
+Utah,2008,0.5923
+Utah,2009,0.5895
+Utah,2010,0.5918
+Utah,2011,0.5963
+Utah,2012,0.6153
+Utah,2013,0.5952
+Utah,2014,0.6027
+Utah,2015,0.6011
+Utah,2016,0.6103
+Utah,2017,0.6122
+Utah,2018,0.6049
+Utah,2019,0.6179
+Utah,2020,0.6505
+Utah,2021,0.6512
+Utah,2022,0.6154
+Utah,2023,0.5964
+Vermont,1991,0.5501
+Vermont,1992,0.5441
+Vermont,1993,0.5422
+Vermont,1994,0.5401
+Vermont,1995,0.5488
+Vermont,1996,0.5667
+Vermont,1997,0.5514
+Vermont,1998,0.5613
+Vermont,1999,0.567
+Vermont,2000,0.5631
+Vermont,2001,0.548
+Vermont,2002,0.5534
+Vermont,2003,0.5639
+Vermont,2004,0.5746
+Vermont,2005,0.5933
+Vermont,2006,0.5989
+Vermont,2007,0.6019
+Vermont,2008,0.5986
+Vermont,2009,0.591
+Vermont,2010,0.5735
+Vermont,2011,0.5841
+Vermont,2012,0.5894
+Vermont,2013,0.5797
+Vermont,2014,0.5853
+Vermont,2015,0.5809
+Vermont,2016,0.5778
+Vermont,2017,0.5838
+Vermont,2018,0.579
+Vermont,2019,0.5848
+Vermont,2020,0.5891
+Vermont,2021,0.5982
+Vermont,2022,0.5814
+Vermont,2023,0.5693
+Virginia,1991,0.5446
+Virginia,1992,0.5475
+Virginia,1993,0.5412
+Virginia,1994,0.5386
+Virginia,1995,0.5431
+Virginia,1996,0.5617
+Virginia,1997,0.5561
+Virginia,1998,0.5648
+Virginia,1999,0.5728
+Virginia,2000,0.5767
+Virginia,2001,0.5595
+Virginia,2002,0.551
+Virginia,2003,0.5446
+Virginia,2004,0.5481
+Virginia,2005,0.5539
+Virginia,2006,0.5664
+Virginia,2007,0.5694
+Virginia,2008,0.5686
+Virginia,2009,0.5728
+Virginia,2010,0.5906
+Virginia,2011,0.591
+Virginia,2012,0.6065
+Virginia,2013,0.5872
+Virginia,2014,0.5966
+Virginia,2015,0.5966
+Virginia,2016,0.5942
+Virginia,2017,0.5983
+Virginia,2018,0.5974
+Virginia,2019,0.6014
+Virginia,2020,0.6183
+Virginia,2021,0.6277
+Virginia,2022,0.6045
+Virginia,2023,0.59
+Washington,1991,0.5435
+Washington,1992,0.5521
+Washington,1993,0.5359
+Washington,1994,0.5385
+Washington,1995,0.5463
+Washington,1996,0.5643
+Washington,1997,0.5646
+Washington,1998,0.5872
+Washington,1999,0.6103
+Washington,2000,0.6013
+Washington,2001,0.5682
+Washington,2002,0.5603
+Washington,2003,0.5558
+Washington,2004,0.5584
+Washington,2005,0.5633
+Washington,2006,0.5759
+Washington,2007,0.5781
+Washington,2008,0.5748
+Washington,2009,0.5745
+Washington,2010,0.5919
+Washington,2011,0.5979
+Washington,2012,0.6191
+Washington,2013,0.6003
+Washington,2014,0.6113
+Washington,2015,0.6069
+Washington,2016,0.6093
+Washington,2017,0.6075
+Washington,2018,0.6046
+Washington,2019,0.6125
+Washington,2020,0.6335
+Washington,2021,0.6432
+Washington,2022,0.6032
+Washington,2023,0.588
+West Virginia,1991,0.5279
+West Virginia,1992,0.5281
+West Virginia,1993,0.5256
+West Virginia,1994,0.5279
+West Virginia,1995,0.5321
+West Virginia,1996,0.5514
+West Virginia,1997,0.5213
+West Virginia,1998,0.5302
+West Virginia,1999,0.5277
+West Virginia,2000,0.5263
+West Virginia,2001,0.5218
+West Virginia,2002,0.5315
+West Virginia,2003,0.558
+West Virginia,2004,0.584
+West Virginia,2005,0.6027
+West Virginia,2006,0.6042
+West Virginia,2007,0.6013
+West Virginia,2008,0.6021
+West Virginia,2009,0.5811
+West Virginia,2010,0.543
+West Virginia,2011,0.5514
+West Virginia,2012,0.5484
+West Virginia,2013,0.5411
+West Virginia,2014,0.5527
+West Virginia,2015,0.548
+West Virginia,2016,0.5453
+West Virginia,2017,0.5486
+West Virginia,2018,0.545
+West Virginia,2019,0.5479
+West Virginia,2020,0.5702
+West Virginia,2021,0.5652
+West Virginia,2022,0.5531
+West Virginia,2023,0.5397
+Wisconsin,1991,0.5397
+Wisconsin,1992,0.5391
+Wisconsin,1993,0.5346
+Wisconsin,1994,0.5338
+Wisconsin,1995,0.5367
+Wisconsin,1996,0.5536
+Wisconsin,1997,0.5446
+Wisconsin,1998,0.548
+Wisconsin,1999,0.5457
+Wisconsin,2000,0.5491
+Wisconsin,2001,0.5372
+Wisconsin,2002,0.5384
+Wisconsin,2003,0.5424
+Wisconsin,2004,0.5509
+Wisconsin,2005,0.5652
+Wisconsin,2006,0.5728
+Wisconsin,2007,0.5773
+Wisconsin,2008,0.579
+Wisconsin,2009,0.5802
+Wisconsin,2010,0.5754
+Wisconsin,2011,0.5789
+Wisconsin,2012,0.5901
+Wisconsin,2013,0.5813
+Wisconsin,2014,0.5808
+Wisconsin,2015,0.5821
+Wisconsin,2016,0.5803
+Wisconsin,2017,0.5779
+Wisconsin,2018,0.5773
+Wisconsin,2019,0.5782
+Wisconsin,2020,0.596
+Wisconsin,2021,0.5936
+Wisconsin,2022,0.5732
+Wisconsin,2023,0.5604
+Wyoming,1991,0.5878
+Wyoming,1992,0.5923
+Wyoming,1993,0.5925
+Wyoming,1994,0.5909
+Wyoming,1995,0.5966
+Wyoming,1996,0.6286
+Wyoming,1997,0.6179
+Wyoming,1998,0.6275
+Wyoming,1999,0.6311
+Wyoming,2000,0.6396
+Wyoming,2001,0.6191
+Wyoming,2002,0.6205
+Wyoming,2003,0.6215
+Wyoming,2004,0.6245
+Wyoming,2005,0.6313
+Wyoming,2006,0.6447
+Wyoming,2007,0.6511
+Wyoming,2008,0.6357
+Wyoming,2009,0.6336
+Wyoming,2010,0.6558
+Wyoming,2011,0.6289
+Wyoming,2012,0.6514
+Wyoming,2013,0.6662
+Wyoming,2014,0.6578
+Wyoming,2015,0.659
+Wyoming,2016,0.6716
+Wyoming,2017,0.6784
+Wyoming,2018,0.6579
+Wyoming,2019,0.675
+Wyoming,2020,0.7312
+Wyoming,2021,0.7307
+Wyoming,2022,0.6881
+Wyoming,2023,0.6638

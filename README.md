@@ -6,67 +6,66 @@
 
 ## Overview
 
-This project analyses LGBTQI+-motivated hate crime incidents reported to the FBI between 1991 and 2024. The core question: *What drives hate crime patterns against LGBTQI+ individuals in the US, and does state-level legal protection actually reduce victimisation?*
+This project analyses LGBTQI+-motivated hate crime incidents reported to the FBI between 1991 and 2024 (45,318 incidents). The core questions:
 
-The project covers the full data science lifecycle — pipeline engineering, exploratory analysis, statistical testing, and machine learning — using R, with outputs designed for Tableau visualisation.
+1. How have *recorded* anti-LGBTQI+ hate crimes changed over time, and for which groups?
+2. Do state hate crime laws, income inequality or population size explain differences in recorded rates between states?
+3. Can state-level context predict whether an individual incident is violent?
+
+It covers the full lifecycle: reproducible data acquisition from official sources (Python), a cleaning and feature-engineering pipeline, EDA, statistical testing with robustness checks, machine learning (R / tidymodels), and an interactive Tableau dashboard.
 
 ---
 
 ## Key Findings
 
-**1. A statistically significant long-term increase in *recorded* incidents** exists across the 34-year period (Mann-Kendall Z = 4.79, p < 0.001, Sen's slope = +27 incidents/year). The trend is stronger than the 1991–2019 subset (+16/year), driven by sharp increases in 2020–2024. How much of this reflects rising victimisation versus rising reporting cannot be separated with this data — see [Data Limitations](#data-limitations--read-this-before-the-numbers).
+**1. Recorded incidents rose significantly over the 34 years** (Mann-Kendall Z = 4.79, p < 0.001; Sen's slope = +27 incidents/year). They were broadly flat at roughly 1,050–1,500 a year from 1997 to 2019, then rose to 2,779 in 2023 and 2,548 in 2024. Reporting coverage changed over the same period, so this is a trend in *recorded* crime; see [Data Limitations](#data-limitations--read-this-before-the-numbers).
 
-**2. Anti-Transgender hate crimes rose 1,557%** between 1991 and 2024 (CAGR 8.9%) — the fastest-growing subgroup in absolute terms (68 → 1,127 incidents). Anti-Bisexual incidents rose 3,800% (CAGR 11.7%), but from a base of **one** recorded incident. Anti-Gay (Male) and Anti-Lesbian both grew ~265%.
+**2. Anti-transgender incidents grew fastest among the large categories: 23 in 2013 → 362 in 2024** (CAGR 28.5%). The FBI only began recording gender-identity bias in 2013, so growth is measured from 2013. Anti-Gay (Male) incidents remain the largest category every year (294 → 1,080 since 1991). Anti-Bisexual incidents rose from 1 to 40, a base too small for the percentage to mean anything.
 
-> ⚠️ These growth figures conflate rising incidence with rising *reporting and classification*. Gender identity was not a separate FBI bias category before 2013. See **[Data Limitations](#data-limitations--read-this-before-the-numbers)** before citing them.
+**3. States whose hate crime laws cover LGBTQI+ people record higher rates, but the gap is between states, not within them.** Covered state-years record about twice the rate of uncovered ones (Track 1: 0.74 vs. 0.35 per 100k; Cohen's d = 0.44). The association survives state-clustered standard errors (p = 0.02). It disappears in a two-way fixed-effects model (p = 0.43): a state's rate doesn't shift measurably when it adopts a law. The most plausible reading is a **reporting / selection effect**: states with stronger LGBTQI+ legal infrastructure also identify and record more bias crime. This is not evidence that the laws increase or decrease crime.
 
-**3. Income inequality is the strongest positive predictor** of incident rates across both normalisation tracks. States with higher Gini coefficients report significantly more LGBTQI+ hate crimes — Track 1 OLS: β = 17.6 per 100k total pop. (t = 15.9, p < 0.001); Track 2 OLS: β = 310 per 100k LGBT adults (t = 10.9, p < 0.001). Model fit is moderate (Track 1 R² = 0.28, n = 1,533; Track 2 R² = 0.28, n = 630).
+**4. Income inequality is *not* a robust predictor.** Gini is significant in naive pooled OLS but not with state-clustered SEs (p = 0.36), not within states (fixed effects p = 0.08), and not with the Census ACS Gini in place of the IRS-based series (p = 0.12). The naive significance comes from treating ~1,500 state-years from 51 states as independent observations.
 
-State population size is the strongest predictor overall but operates in the opposite direction (Track 1 β = −0.39, t = −17.4): larger states report *lower* per-capita rates, consistent with reporting infrastructure and population-denominator effects rather than lower incidence. Random Forest feature importance ranks Gini first (23.0) ahead of log population (20.8), so inequality is the dominant signal once non-linearity is allowed.
+**5. Incidents peak in Summer** (4.2 incidents/day vs. 2.9 in Winter; goodness-of-fit χ² = 699, p < 0.001). The *mix* of violent vs. non-violent incidents barely changes by season (Cramér's V = 0.013).
 
-**4. State hate crime laws show a counterintuitive pattern**: state-years *with* hate crime law coverage report higher rates in both tracks (Track 1: mean 0.773 vs. 0.357, Cohen's d = −0.44, p < 0.001, n = 807 vs. 726; Track 2: mean 14.42 vs. 10.35, d = −0.30, p < 0.001). The gradient holds across all three coverage tiers — median Track 1 rate rises 0.282 (no law) → 0.449 (sexual orientation only) → 0.557 (full protection).
+**6. Predicting whether an incident is violent: a modest but real lift.** The random forest reaches 64.1% accuracy (ROC AUC 0.685) against a 50.8% majority-class baseline; the tuned decision tree reaches 63.3% (AUC 0.682). The most important features are state-level (population, Gini), ahead of bias category. That pattern more likely reflects differences in *what each state's agencies record* than causal drivers of violence. Whether an incident turns violent depends mostly on situational factors (setting, offender, weapon) the model can't see; see *Future enhancements*.
 
-This is a well-documented *reporting effect* — legal frameworks create accountability structures that improve classification and reporting of incidents that would otherwise go unrecorded. Because law coverage is modelled as a **time-varying panel** (each state enters a tier in the year it actually adopted), this comparison is within-state over time rather than a static cross-section.
+**7. Washington, D.C. is an extreme outlier in every per-capita view.** K-Means isolates it in its own 21-observation cluster (mean 7.6 incidents per 100k vs. ≤ 0.55 for the other three clusters). It's a city with a small resident denominator, a large commuter and visitor population, and dense reporting.
 
-**5. Seasonal variation is significant** (χ² = 12.7, df = 3, p = 0.005), with Summer being the peak season for LGBTQI+ hate crimes.
+---
 
-**6. The year trend disappears once inequality, population and law coverage are controlled for** — the YEAR term is non-significant in *both* tracks (Track 1: β = 0.0024, p = 0.31; Track 2: β = 0.119, p = 0.39). The raw upward trend in Finding 1 is therefore largely absorbed by structural covariates, and in Track 2 specifically by a growing openly-identifying LGBT population, rather than reflecting a rising per-capita victimisation rate.
+## Validation & Corrections (December 2026)
 
-**7. ML models identify Gini and population size as the most predictive features**, but perform modestly at predicting individual incident violence (Random Forest accuracy: 64.0%, ROC AUC: 0.320; Decision Tree: 60.4%, ROC AUC: 0.398; both tuned via 5-fold CV). ROC AUC below 0.5 indicates the models rank violent vs. non-violent incidents worse than chance — an honest negative result. Violence is an individual-incident property, and aggregate state-year socioeconomic features carry little signal about it. Feature importance is the useful output here, not predictive performance.
+A full audit of this project found and fixed the following issues. They're listed because the earlier version's headline numbers differed, and because checking your own pipeline is part of the work.
 
-**8. K-Means clustering reveals one extreme outlier cluster** (n = 21 state-year observations): mean rate 7.66 per 100k, Gini 0.541, 73.6% violent — driven by DC's exceptionally high Gini and small population denominator. The remaining three clusters separate cleanly by Gini level and violent share.
+| Issue | Impact | Fix |
+|---|---|---|
+| The FBI label *"Anti-Lesbian, Gay, Bisexual, or Transgender (Mixed Group)"* matched the `transgender` rule first | ~9,800 mixed-group incidents were counted as anti-transgender, including 68 "anti-transgender" incidents in 1991, before the category existed | Mixed-group label is removed before single-group matching; Anti-Transgender now starts in 2013 |
+| ML outcome factor had `Non-violent` as the first level | yardstick scored the wrong class: reported ROC AUC was 1 − AUC (0.32 instead of ~0.68), and CV tuned F1 for the non-violent class | `Violent` is now the first level |
+| Reference covariates were not traceable to their stated sources (Gini, population, LGBT share) | e.g. Alabama 1991 Gini 0.470 vs. 0.558 published; 2021–24 population extrapolated; LGBT shares off by up to 3 points | All rebuilt from official files ([`fetch_reference_sources.py`](python/fetch_reference_sources.py)); extracts committed in `data/raw/` |
+| Hate crime law panel misclassified 28 states in at least one year (17 still wrong in 2024) | e.g. Utah (2019) and Colorado/Oregon/Vermont gender-identity coverage missing; Alaska, North Carolina and Pennsylvania (post-2008) coded as covered | Rebuilt from MAP + the Wikipedia timeline, with source conflicts documented per state |
+| "Within-state" interpretation of the law effect was asserted but untested | Overclaim | Added state-clustered SEs and two-way fixed effects |
+| Seasonality claim cited a test of violent *share* by season | Test didn't answer the question asked | Added a goodness-of-fit test on seasonal counts |
+| Two different "violent" definitions across scripts | Inconsistent outcomes | One definition in the pipeline, used everywhere |
 
 ---
 
 ## Data Limitations — Read This Before the Numbers
 
-**This analysis measures *recorded* hate crime, not *actual* hate crime.** The gap between the two is large, and it has narrowed considerably over the 34-year window. Every growth figure above should be read with that in mind.
+**This analysis measures *recorded* hate crime, not *actual* hate crime.**
 
-**1. Reporting propensity changed enormously between 1991 and 2024.**
-An incident in 1991 and an identical incident in 2024 were not equally likely to be reported by the victim, recorded by the responding officer, or classified as bias-motivated by the agency. Over this period: the Hate Crime Statistics Act reporting infrastructure matured, police training on bias-crime identification expanded, LGBTQI+ people became far more willing to report to police, and advocacy organisations began actively assisting with reporting. **A rising line in these charts reflects some combination of rising incidence and rising visibility, and this analysis cannot separate the two.**
-
-**2. Anti-Transgender incidents were not a separate FBI category before 2013.**
-The headline "+1,557% since 1991" starts from a period when gender identity bias had no dedicated reporting code — such incidents were recorded under other categories, or not at all. The post-2013 series (CAGR 8.9%) is the more defensible figure, and even that is affected by improving classification. The same applies to Anti-Gender Non-Conforming.
-
-**3. Growth rates from near-zero bases are not meaningful.**
-Anti-Bisexual incidents rose "3,800%" — from **1 recorded incident in 1991 to 39 in 2024**. That is a statement about the recording system, not about bisexual people's safety. Percentage growth is reported here for completeness but should not be quoted without the underlying counts.
-
-**4. UCR participation is voluntary and uneven.**
-Agencies are not required to submit hate crime data, and many that do submit report zero incidents annually. Coverage improved over the period, which independently inflates the apparent trend. State-level comparisons are therefore partly comparisons of *reporting infrastructure*, which is exactly the mechanism behind the law-coverage finding (#4).
-
-**5. The LGBT population denominator has the same problem.**
-Track 2 divides incidents by self-identified LGBT adults (Williams Institute / Gallup). That denominator grew rapidly — but substantially because disclosure became safer, not only because the population changed. Since both numerator and denominator are inflated by increasing openness, the Track 2 rate is a **conservative** measure: a flat per-capita rate is compatible with either a real decline or a real increase in underlying victimisation. This is also why pre-2012 figures were deliberately left blank rather than backfilled.
-
-**What this means for the findings**
+1. **Reporting propensity changed enormously between 1991 and 2024.** Police training, victims' willingness to report, advocacy support and the FBI's transition to NIBRS (the only accepted format from 2021) all changed what gets recorded. A rising line mixes rising incidence with rising visibility, and this data can't separate the two.
+2. **Gender-identity bias codes start in 2013.** Earlier anti-transgender incidents were recorded under other codes or not at all.
+3. **Small bases make percentages meaningless.** Anti-Bisexual: 1 incident in 1991, 40 in 2024. Always quote counts.
+4. **UCR participation is voluntary and uneven.** State comparisons are partly comparisons of reporting infrastructure. That's the mechanism behind Finding 3.
+5. **The LGBT denominator is a single cross-section.** Track 2 applies the Williams Institute's 2020–21 state shares to every year from 2012. It re-weights states by the relative size of their LGBT community but says nothing about change over time.
+6. **Two-way fixed effects have limited power for rare changes.** 32 states change law status within the window, some only once and late. A null within-state effect means "no detectable shift", not proof of no effect.
 
 | More defensible | Treat with caution |
 |---|---|
-| Cross-sectional relationships (inequality × rate, law coverage × rate) | Absolute growth percentages over the full window |
-| Within-year comparisons between states | Any claim that victimisation *itself* rose ~X% |
-| Post-2013 subgroup composition | Pre-2013 subgroup breakdowns |
-| Seasonality (stable reporting conditions within a year) | Year-over-year change in early years |
-
-The reporting effect is not a flaw to be corrected away — it *is* one of the findings. Finding 4 shows it directly: states that built legal accountability structures record higher rates precisely because they classify better. The honest reading of this dataset is that it measures the visibility of anti-LGBTQI+ violence as much as its incidence.
+| Within-year comparisons between states | Absolute growth percentages over 1991–2024 |
+| Post-2013 subgroup composition | Any claim that victimisation *itself* rose by X% |
+| Seasonality (reporting conditions stable within a year) | Causal readings of law coverage or inequality |
 
 ---
 
@@ -75,224 +74,159 @@ The reporting effect is not a flaw to be corrected away — it *is* one of the f
 ```
 LGBTQI-Hate-Crime-Analysis/
 │
-├── R/                           ← Analysis scripts + notebooks (same code, two formats)
-│   ├── 01_data_pipeline.R/.Rmd      Ingest, clean, feature engineer, output CSVs
-│   ├── 02_eda.R/.Rmd                10 exploratory charts
-│   ├── 03_statistical_analysis.R/.Rmd  Mann-Kendall, t-tests, OLS, chi-square
-│   └── 04_ml_models.R/.Rmd          K-Means, Decision Tree, Random Forest (tidymodels)
+├── python/                          ← Reference data (run once)
+│   ├── fetch_reference_sources.py       Downloads official sources → data/raw/ (network)
+│   ├── build_gini_dataset.py            data/raw → data/gini_index_1991_2024.csv
+│   ├── build_population_datasets.py     data/raw → total + LGBT population CSVs
+│   ├── build_law_panel.py               Sourced law table → data/state_law_panel.csv
+│   └── build_law_dataset.py             Context catalogue of LGBT laws (not used in models; unverified)
 │
-├── python/                      ← Run-once builders for the reference datasets
-│   ├── build_gini_dataset.py        → data/gini_index_1991_2024.csv
-│   ├── build_population_datasets.py → total + LGBT population CSVs
-│   ├── build_law_dataset.py         → data/state_lgbt_laws.csv
-│   └── build_law_panel.py           → data/state_law_panel.csv
+├── R/                               ← Analysis. The .R scripts are the single source of truth;
+│   ├── 01_data_pipeline.R/.Rmd          each .Rmd pulls its code from the matching .R via
+│   ├── 02_eda.R/.Rmd                    knitr::read_chunk() and adds the narrative.
+│   ├── 03_statistical_analysis.R/.Rmd
+│   └── 04_ml_models.R/.Rmd
 │
-├── notebooks/                   ← Knitted HTML reports (open these to read the analysis)
-│   └── 01–04 *.html
-│
-├── tableau/                     ← Interactive dashboard workbook (.twb)
-│
-├── data/                        ← All data (source files + pipeline outputs)
-│   ├── hate_crime.csv                   (FBI UCR, 265k rows, 1991–2024) ← primary source
-│   ├── gini_index_1991_2024.csv         (Census ACS + Frank series, all states)
-│   ├── total_population_1991_2024.csv   (Census intercensal estimates, all states)
-│   ├── lgbt_population_2012_2024.csv    (Williams Institute / Gallup, 2012+ only)
-│   ├── state_lgbt_laws.csv              (151 LGBT state laws, 5 categories, 1972–2024)
-│   ├── state_law_panel.csv              (time-varying LAW_LEVEL per state × year, 1991–2024)
-│   │
-│   ├── lgbtq_hate_crimes_full.csv       (45k rows, 1991–2024 — pipeline output)
-│   ├── lgbtq_hate_crimes_enriched.csv   (2010–2024 + policy features — pipeline output)
-│   └── state_year_aggregate.csv         (state × year summary, Tableau-ready)
-│
-├── charts/                      ← 17 publication-quality charts (PNG, 150 dpi)
-├── reports/                     ← Statistical findings + ML results (txt)
-├── docs/                        ← Source citations
-├── archive/                     ← Original 2024 college submission artefacts
-│
-└── README.md
+├── notebooks/                       ← Rendered HTML notebooks (open these to read the analysis)
+├── charts/                          ← 17 charts (PNG, 150 dpi)
+├── reports/                         ← statistical_findings.txt, ml_results.txt
+├── tableau/                         ← Dashboard workbook (.twb)
+├── data/
+│   ├── raw/                             Official source extracts (committed, ~150 KB)
+│   ├── hate_crime.csv                   FBI UCR master file (download separately, gitignored)
+│   ├── gini_index_1991_2024.csv         ┐
+│   ├── total_population_1991_2024.csv   │ built by python/
+│   ├── lgbt_population_2012_2024.csv    │
+│   ├── state_law_panel.csv              ┘
+│   ├── state_year_aggregate.csv         Pipeline output, Tableau source (committed)
+│   └── lgbtq_hate_crimes_*.csv          Pipeline outputs (gitignored)
+├── docs/                            ← Source citations
+├── requirements.txt                 ← Python deps for the fetch script only
+└── archive/                         ← Artefacts from the original 2024 college submission
 ```
 
 ---
 
 ## Data Sources
 
-| Source | Description | Years |
-|--------|-------------|-------|
-| [FBI Crime Data Explorer](https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads) | Hate Crime Statistics (UCR Program) | 1991–2024 |
-| [US Census Bureau — ACS](https://data.census.gov/) | GINI Index (B19083) by state | 2006–2024 |
-| [Frank-Sommeiller-Price series](https://www.epi.org/data/) | Historical state-level Gini estimates | 1991–2005 |
-| [US Census Bureau — PEP](https://www.census.gov/programs-surveys/popest.html) | Total state population (intercensal estimates) | 1991–2024 |
-| [Williams Institute / Gallup / BRFSS](https://williamsinstitute.law.ucla.edu/) | LGBT adult population % by state | 2012–2024 |
-| [Movement Advancement Project (MAP)](https://www.lgbtmap.org/) | State hate crime law adoption years (SO + GI coverage) | 1988–2024 |
+| Source | Used for | Years |
+|--------|----------|-------|
+| [FBI Crime Data Explorer — Hate Crime Statistics](https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads) | Incidents | 1991–2024 |
+| [Frank, M. W. — U.S. State-Level Income Inequality Data](https://profiles.shsu.edu/eco_mwf/inequality.html) (IRS-based Gini) | Gini, primary series | 1991–2023 (2023 carried forward to 2024) |
+| [US Census Bureau — ACS 1-year, Table B19083](https://data.census.gov/table?q=B19083) | Gini, robustness check | 2010–2024 (no 2020 release) |
+| [US Census Bureau — Population Estimates Program](https://www.census.gov/programs-surveys/popest.html) | Total population (Track 1) | 1991–2024 |
+| [Williams Institute — Adult LGBT Population in the US (Dec 2023)](https://williamsinstitute.law.ucla.edu/publications/adult-lgbt-pop-us/) | LGBT adult share by state (Track 2) | BRFSS 2020–21 |
+| [Movement Advancement Project — Hate Crime Laws](https://www.mapresearch.org/equality-maps/hate_crime_laws) + [Wikipedia timeline](https://en.wikipedia.org/wiki/Hate_crime_laws_in_the_United_States) | State hate crime law coverage (SO / GI) and adoption years | 1991–2024 |
 
-### Updating the dataset
-
-Download the latest `hate_crime.csv` from the [FBI CDE downloads page](https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads), replace `data/hate_crime.csv`, and re-run `01_data_pipeline.R`. The pipeline handles any year range automatically.
-
-For the reference datasets (Gini index, total population), re-run the Python build scripts. Both scripts embed all data directly and require no internet access — see the note below.
-
-### A note on the Census API
-
-An earlier version of `build_gini_dataset.py` and `build_population_datasets.py` fetched data live from the US Census Bureau API (`api.census.gov`) and FTP server at runtime. This approach was abandoned because the API endpoints change between Census vintages, occasionally require API keys, and frequently return HTTP 404 errors — making the scripts unreliable across environments.
-
-The current scripts embed all reference data directly (Census decennial anchors for population, Frank-Sommeiller-Price series + ACS anchors for Gini) and use linear interpolation between anchor years. This mirrors the Census Bureau's own intercensal estimation methodology and produces fully reproducible outputs without any network dependency.
-
-If you want to attempt live fetching in the future, the relevant endpoints are:
-- **Gini (ACS B19083):** `https://api.census.gov/data/{year}/acs/acs1?get=NAME,B19083_001E&for=state:*`
-- **Population (PEP vintage CSVs):** `https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv`
-- **API key registration:** [api.census.gov/data/key_signup.html](https://api.census.gov/data/key_signup.html)
-
-Note that 2020 ACS 1-year data was never released due to COVID-19 collection disruptions and must always be imputed (average of 2019 and 2021).
-
-### 2026 partial data: SRS National Master File
-
-`data/2026_HC_NATIONAL_MASTER_FILE.txt` is a fixed-width FBI SRS Master File covering January–May 2026. Unlike the annual CSV, this file only includes agencies still on the legacy Summary Reporting System — most agencies have migrated to NIBRS, so this captures roughly 5–10% of national incidents.
-
-The file contains **28 confirmed LGBTQI+ incidents** (Jan–May 2026) across 13 states. A full parser is built into `01_data_pipeline.R` as `parse_srs_master_file()`. To append these records to the trend analysis dataset, set `INCLUDE_2026_SRS <- TRUE` at the top of `01_data_pipeline.R`.
-
-| File field | Position (1-based) | Notes |
-|---|---|---|
-| Record type | 1–2 | `IR` = incident, `BH` = agency header (skip) |
-| State abbreviation | 5–6 | e.g. `CA` |
-| ORI agency ID | 7–13 | 7-char identifier |
-| Incident date | 26–33 | `YYYYMMDD` |
-| Offense code (NIBRS) | 42–44 | e.g. `13C` = Intimidation, `13B` = Simple Assault |
-| Bias motivation code | 222–223 | Blank = non-hate crime; LGBTQI+ codes: 41–45, 71–72 |
+Why the Frank series is the primary Gini: it uses one methodology for every year. Splicing it with the ACS (a different income concept, about 0.1 lower in level) would build a structural break into the panel.
 
 ---
 
 ## How to Run
 
-### Getting the source data
+### 1. Get the FBI source file
 
-The FBI UCR master file (`data/hate_crime.csv`, ~68 MB, 265k rows) is **not tracked in this repository** — it exceeds GitHub's practical file size limit. Download it before running anything:
+The FBI master file (~68 MB, 265k rows) is not tracked. Download *Hate Crime Statistics* from the [FBI Crime Data Explorer](https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads) and save it as `data/hate_crime.csv`.
 
-1. Go to the FBI Crime Data Explorer: <https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads>
-2. Under **Additional Datasets**, select **Hate Crime Statistics**
-3. Download the full incident-level file (`hate_crime.csv`)
-4. Place it at `data/hate_crime.csv`
-
-Every other dataset in `data/` is either committed to the repo or generated locally by the Python builders — no API keys, accounts, or internet access required beyond this one download.
-
-To confirm the file is in the right place before running the pipeline:
-
-```bash
-wc -l data/hate_crime.csv   # expect ~265,000 lines
-```
-
-### Requirements
-
-Install packages from the R console:
+### 2. Requirements
 
 ```r
-install.packages(c(
-  "tidyverse",    # dplyr, ggplot2, readr, tidyr, stringr, lubridate
-  "tidymodels",   # parsnip, recipes, rsample, yardstick, tune
-  "scales",       # axis formatting
-  "patchwork",    # combining ggplot2 charts
-  "RColorBrewer", # colour palettes
-  "broom",        # tidy model outputs
-  "rpart",        # decision tree engine
-  "rpart.plot",   # decision tree visualisation
-  "randomForest", # random forest engine
-  "cluster",      # k-means
-  "factoextra"    # k-means visualisation
-))
+install.packages(c("tidyverse", "tidymodels", "scales", "patchwork", "RColorBrewer",
+                   "broom", "rpart", "rpart.plot", "randomForest", "cluster",
+                   "factoextra", "rmarkdown", "knitr"))
 ```
 
-### Execution order
+Python 3.9+. The build scripts use only the standard library; `fetch_reference_sources.py` additionally needs `pip install -r requirements.txt`.
 
-First, build the reference datasets (run once; all scripts are self-contained, no internet required):
-
-**Run everything from the repository root.**
+### 3. Execution order (from the repository root)
 
 ```bash
-python3 python/build_gini_dataset.py        # → data/gini_index_1991_2024.csv
-python3 python/build_population_datasets.py # → data/total_population_1991_2024.csv
-                                            #   data/lgbt_population_2012_2024.csv
-python3 python/build_law_dataset.py         # → data/state_lgbt_laws.csv
-python3 python/build_law_panel.py           # → data/state_law_panel.csv
+# Optional — only to refresh data/raw/ from the official sources (needs internet)
+python3 python/fetch_reference_sources.py
+
+# Build reference datasets (offline)
+python3 python/build_gini_dataset.py
+python3 python/build_population_datasets.py
+python3 python/build_law_panel.py
+
+# Analysis
+Rscript R/01_data_pipeline.R          # ~5 s
+Rscript R/02_eda.R                    # ~5 s
+Rscript R/03_statistical_analysis.R   # ~5 s
+Rscript R/04_ml_models.R              # ~5–10 min (cross-validated tuning)
+
+# Notebooks (each re-runs its script)
+for f in R/0*.Rmd; do Rscript -e "rmarkdown::render('$f', output_dir = 'notebooks')"; done
 ```
 
-Then the R scripts:
-
-```bash
-Rscript R/01_data_pipeline.R        # ~5 seconds  — builds /data/ outputs
-Rscript R/02_eda.R                  # ~15 seconds — generates charts
-Rscript R/03_statistical_analysis.R # ~10 seconds — 4 charts + stats report
-Rscript R/04_ml_models.R            # ~3–5 min    — 3 charts + ML report (CV takes time)
-```
-
-To regenerate the HTML notebooks in `notebooks/`:
-
-```bash
-Rscript -e "rmarkdown::render('R/02_eda.Rmd', output_dir = 'notebooks')"
-```
-
-> **Path handling:** each script resolves the project root itself with
-> `BASE_DIR <- if (basename(getwd()) == "R") dirname(getwd()) else getwd()`,
-> so it works whether you run it from the repo root or open it directly in
-> RStudio from the `R/` folder. The `.Rmd` files additionally set
-> `knitr::opts_knit$set(root.dir = ...)` so every chunk resolves paths from
-> the project root.
+Each script finds the project root itself, so it also runs from the `R/` folder or from RStudio.
 
 ---
 
 ## Tableau Dashboard
 
-The file `data/state_year_aggregate.csv` is designed as the primary Tableau data source. It contains one row per state per year with:
-- Incident count
-- `RATE_PER_100K_TOTAL` — incidents per 100k total population (Track 1, all years 1991–2024)
-- `RATE_PER_100K_LGBT` — incidents per 100k LGBT adults (Track 2, 2012–2024 only)
-- Violent crime percentage
-- Gini coefficient (year-specific)
-- Law protection level (0 = none, 1 = sexual orientation, 2 = full)
-- Region
-
-### The workbook
-
-`tableau/lgbtq_hate_crime_dashboard.twb` — open in Tableau Desktop or Tableau Public (free). Ten worksheets on one dashboard:
+`tableau/lgbtq_hate_crime_dashboard.twb` (Tableau Desktop / Public) is built on `data/state_year_aggregate.csv` and `data/lgbtq_hate_crimes_full.csv`. One dashboard holds ten worksheets:
 
 | Worksheet | What it shows |
 |---|---|
-| Tiles A–D | KPI headline figures (total incidents, % violent, states with law coverage, largest subgroup) |
-| National Trend | Dual-axis: incident counts (bars) + rate per 100k (line), 1991–2024 |
+| Tiles A–D | Total incidents, % violent, states with law coverage, largest subgroup |
+| National Trend | Incident counts (bars) + rate per 100k (line), 1991–2024 |
 | Subgroup Area | Stacked composition by bias category |
-| State Map | Bubble map, sized by volume, coloured by rate, driven by the year parameter |
+| State Map | Bubble map sized by volume, coloured by rate, driven by the year parameter |
 | Policy Box Plots | Rate distribution across the three law-coverage tiers |
-| Gini Scatter | Inequality × victimisation, with trend lines fitted per policy tier |
-| Seasonality Heatmap | Month × violent/non-violent |
+| Gini Scatter | Inequality × rate by policy tier |
+| Seasonality Heatmap | Month × violent / non-violent |
 
-**Interactivity:** a `Selected Year` parameter drives the map and KPI tiles; a `Rate Track` parameter switches between the two normalisation denominators; clicking a state filters the trend chart to that state's history; selecting a bias category highlights it across the dashboard.
+**Interactivity:** a `Selected Year` parameter drives the map and KPI tiles, and a `Rate Track` parameter switches between the two denominators. Clicking a state filters the trend chart.
 
-> The `.twb` references `data/state_year_aggregate.csv` and `data/lgbtq_hate_crimes_full.csv` by relative path. The second of those is gitignored — run `R/01_data_pipeline.R` once before opening the workbook.
+> The workbook stores the data folder as an absolute path from the machine it was built on. On another machine Tableau will ask you to locate the two CSVs: point it at this repo's `data/` folder. `lgbtq_hate_crimes_full.csv` is gitignored, so run `R/01_data_pipeline.R` first.
 
 ---
 
 ## Methodology Notes
 
-**Filtering:** LGBTQI+ incidents were identified by searching `BIAS_DESC` for: `gay`, `lesbian`, `bisexual`, `transgender`, `gender non-conform`, `sexual orient`, `gender identity`.
+- **LGBTQI+ filter:** `BIAS_DESC` contains gay, lesbian, bisexual, transgender, gender non-conforming, sexual orientation or gender identity. Multi-bias incidents are kept when any motivation matches.
+- **Bias category:** the FBI mixed-group label is matched last. In multi-bias incidents, the first specific LGBTQI+ group wins (GNC → transgender → bisexual → lesbian → gay).
+- **Violent incident:** at least one offense involving physical violence or force against a person: homicide, assault, robbery, rape and other sexual offenses, kidnapping, trafficking. Arson (an FBI property crime) and intimidation are excluded. 48% of incidents qualify.
+- **Two-track normalisation:** Track 1 = per 100k residents (all years); Track 2 = per 100k LGBT adults (2012–2024; constant state shares, see Limitations).
+- **Law coverage:** 0 = no SO/GI coverage, 1 = sexual orientation only, 2 = SO + gender identity, using the statute in force that year. Data-collection-only laws, AG interpretations and the federal Shepard–Byrd Act (2009) don't count. Pennsylvania's 2002 coverage ends in 2008, when it was struck down.
+- **Inference:** pooled OLS is reported for transparency, but conclusions rest on state-clustered SEs and two-way (state + year) fixed effects.
 
-**Two-track normalisation:** Incident rates are computed using two denominators to address data availability constraints. Track 1 (`RATE_PER_100K_TOTAL`) uses Census total population estimates and covers the full 1991–2024 range. Track 2 (`RATE_PER_100K_LGBT`) uses Williams Institute / Gallup / BRFSS LGBT adult population estimates and is restricted to 2012–2024, as reliable pre-2012 state-level data does not exist. Backward interpolation was deliberately avoided to prevent corrupting the trend analysis.
+---
 
-**Reporting effect caveat:** States with hate crime laws report *more* incidents — not necessarily because they have more hate crimes, but because legal frameworks create accountability structures that improve reporting. This is a well-documented phenomenon in hate crime literature and should be noted when interpreting the policy analysis results.
+## Future Enhancements
 
-**Model limitations:** The Random Forest and Decision Tree perform modestly on this prediction task. Predicting whether a specific incident will be violent is inherently difficult from aggregated socio-economic features alone. The models are most useful for identifying *which features matter* (via permutation importance) rather than for incident-level prediction.
+Parked deliberately. Each is scoped so it could be picked up on its own.
+
+**Analysis**
+- **Model counts directly.** Use a Poisson / negative-binomial panel model with a population offset in place of OLS on rates; rates for small states are noisy and heteroskedastic.
+- **Event-study design for law adoption.** Estimate leads and lags around adoption with a staggered-adoption estimator (e.g. Callaway–Sant'Anna) to test properly whether recording rises *after* a law, rather than relying on one fixed-effects coefficient.
+- **Control for reporting coverage.** Add each state's share of population covered by agencies submitting to the UCR (available from the FBI participation tables), the main confounder of every between-state comparison.
+- **Year-varying LGBT denominator.** Combine Gallup's published annual national series with the Williams state cross-section, with sensitivity analysis.
+- **Bias-category robustness.** Re-run subgroup trends with each multi-bias incident counted once per group rather than assigned to a single group.
+
+**Machine learning**
+- **Incident-level features:** location type, offender count/race, victim type, multiple-offense flag, already in the FBI file and much closer to what determines violence.
+- **Time-based split** (train ≤ 2020, test 2021–2024) and calibration plots.
+- **Gradient boosting** (xgboost / lightgbm via tidymodels) with SHAP explanations in place of permutation importance.
+
+**Engineering**
+- **Pin R package versions** with `renv`, and add a `Makefile` (or `targets` pipeline) so one command rebuilds everything.
+- **CI on GitHub Actions** using a small synthetic `hate_crime.csv` fixture, with data-validation tests: row counts, no anti-transgender incidents before 2013, rates non-negative, 51 states × 34 years in every reference panel.
+- **Re-verify `state_lgbt_laws.csv`** (the broad law catalogue) against MAP, or retire it.
+- **2026 SRS Master File:** test the fixed-width parser against a real file and append parsed rows *before* aggregation rather than after.
+- **Tableau Public:** publish the workbook and link it here; switch the data connection to relative paths.
 
 ---
 
 ## Original College Project
 
-> The original submission is preserved in this repository under the tag [`v1.0-college`](https://github.com/guiarpi/LGBTQI-Hate-Crime-Analysis/tree/v1.0-college). Browse it there to compare against this rebuild.
+This is a complete rebuild of a project first completed at the National College of Ireland. The original used a 2010–2019 subset (~11k rows) with K-Means, linear regression, a decision tree and a random forest. This version:
 
-This project is a complete rebuild of a college project originally completed at the National College of Ireland. The original used R with a filtered 2010–2019 subset (~11k rows), implementing K-Means, linear regression, decision tree, and random forest. This version:
-
-- Extends the dataset to 1991–2024 (3× more data, 34-year window)
-- Integrates year-specific Gini index per state (1991–2024) instead of a static snapshot
-- Adds a two-track normalisation strategy: total population (all years) and LGBT population (2012+)
-- Fixes a critical bug in the original regression (Gini coefficient was being overwritten with integer-encoded offense names)
-- Uses a meaningful prediction target (violence vs. non-violence) instead of offense type
-- Adds formal statistical testing (Mann-Kendall, Welch's t-test, chi-square)
-- Implements models via tidymodels (parsnip + recipes + yardstick) with proper cross-validation and tuning
-- Produces a full set of publication-quality charts and a written findings report
-- Includes a parser for the 2026 FBI SRS National Master File (fixed-width format)
+- extends the window to 1991–2024 (45k incidents);
+- replaces static covariates with sourced, year-specific state panels (Gini, population, law coverage);
+- fixes a bug in the original regression (the Gini column was overwritten with integer-encoded offense names);
+- predicts a meaningful target (violence) rather than offense type;
+- adds formal inference with robustness checks (clustered SEs, two-way fixed effects);
+- uses tidymodels with cross-validated tuning;
+- adds a Tableau dashboard and reproducible notebooks.

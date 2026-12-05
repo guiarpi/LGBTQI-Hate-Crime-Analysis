@@ -28,6 +28,7 @@
 # install.packages(c("tidymodels", "rpart", "rpart.plot", "randomForest", "cluster", "factoextra"))
 
 # load packages if not already loaded
+## ---- setup ----
 library(tidyverse)
 library(tidymodels) #load tidyverse and tidymodels
 library(rpart) #load rpart
@@ -74,6 +75,7 @@ add_result <- function(...) {
 }
 
 
+## ---- load ----
 # ── Load & prepare ─────────────────────────────────────────────────────────────
 message("Loading data…")
 
@@ -116,8 +118,8 @@ enriched_joined <- if (!is.null(law_panel_ml)) {
 enriched <- enriched_joined |>
   mutate(
     LAW_LEVEL      = coalesce(as.integer(LAW_LEVEL), 0L),
-    IS_VIOLENT     = as.integer(str_detect(
-                       OFFENSE_NAME, "Assault|Murder|Robbery|Rape|Arson")),
+    # IS_VIOLENT and BIAS_CATEGORY come from 01_data_pipeline.R so every script
+    # uses one definition.
     GINI           = as.numeric(GINI_COEFFICIENT),
     TOTAL_POP      = as.numeric(TOTAL_POPULATION),
     LOG_TOTAL_POP  = log1p(as.numeric(TOTAL_POPULATION)),
@@ -133,6 +135,7 @@ message(sprintf("  Enriched: %s rows (%d–%d)",
                 max(as.integer(enriched$DATA_YEAR), na.rm = TRUE)))
 
 
+## ---- kmeans ----
 # ══════════════════════════════════════════════════════════════════════════════
 # 1. K-MEANS CLUSTERING (k = 4)
 #    Cluster states by risk profile: rate, Gini, law level, violent %
@@ -206,6 +209,7 @@ p15 <- (p_elbow | p_cl1 | p_cl2) +
 save_chart(p15, "15_kmeans_clusters.png", width = 15, height = 5)
 
 
+## ---- ml-prep ----
 # ══════════════════════════════════════════════════════════════════════════════
 # 2. DECISION TREE & RANDOM FOREST via tidymodels
 #    Target: IS_VIOLENT (violent vs. non-violent incident)
@@ -216,27 +220,14 @@ save_chart(p15, "15_kmeans_clusters.png", width = 15, height = 5)
 # ══════════════════════════════════════════════════════════════════════════════
 message("\n2. Preparing ML dataset…")
 
-BIAS_CATS <- c("Anti-Gay (Male)", "Anti-Lesbian", "Anti-LGBTQ (General)",
-               "Anti-Transgender", "Anti-Bisexual", "Anti-Gender Non-Conforming")
-
-classify_bias <- function(b) {
-  b <- str_to_lower(b)
-  case_when(
-    str_detect(b, "gender non-conform")               ~ "Anti-Gender Non-Conforming",
-    str_detect(b, "transgender")                       ~ "Anti-Transgender",
-    str_detect(b, "bisexual")                          ~ "Anti-Bisexual",
-    str_detect(b, "lesbian") & !str_detect(b, "gay")  ~ "Anti-Lesbian",
-    str_detect(b, "lesbian") & str_detect(b, "gay")   ~ "Anti-LGBTQ (General)",
-    str_detect(b, "gay")                               ~ "Anti-Gay (Male)",
-    TRUE                                               ~ "Anti-LGBTQ (Other)"
-  )
-}
-
+# "Violent" is the FIRST factor level on purpose: yardstick treats the first
+# level as the event of interest, so roc_auc(.pred_Violent), f_meas and the
+# CV tuning metric all score the violent class. (An earlier version put
+# "Non-violent" first, which reported 1 − AUC and tuned for the wrong class.)
 ml_data <- enriched |>
   mutate(
-    BIAS_CATEGORY = classify_bias(BIAS_DESC),
-    IS_VIOLENT    = factor(IS_VIOLENT, levels = c(0, 1),
-                           labels = c("Non-violent", "Violent")),
+    IS_VIOLENT    = factor(IS_VIOLENT, levels = c(1, 0),
+                           labels = c("Violent", "Non-violent")),
     DATA_YEAR     = as.numeric(DATA_YEAR)
   ) |>
   select(IS_VIOLENT, BIAS_CATEGORY, LAW_LEVEL,
@@ -264,6 +255,7 @@ rec <- recipe(IS_VIOLENT ~ ., data = df_train) |>
 #                  preProcess = c("center","scale"))
 
 
+## ---- decision-tree ----
 # ══════════════════════════════════════════════════════════════════════════════
 # Decision Tree
 # ══════════════════════════════════════════════════════════════════════════════
@@ -316,6 +308,7 @@ message(paste(dt_lines, collapse = "\n"))
 add_result(dt_lines)
 
 
+## ---- random-forest ----
 # ══════════════════════════════════════════════════════════════════════════════
 # Random Forest (tuned)
 # ══════════════════════════════════════════════════════════════════════════════
@@ -368,6 +361,7 @@ message(paste(rf_lines, collapse = "\n"))
 add_result(rf_lines)
 
 
+## ---- importance ----
 # ══════════════════════════════════════════════════════════════════════════════
 # Feature Importance
 # ══════════════════════════════════════════════════════════════════════════════
@@ -380,11 +374,19 @@ imp_df <- tibble(
   Feature    = rownames(imp_raw),
   Importance = imp_raw[, 1]
 ) |>
-  # Clean up dummy-encoded names
-  mutate(Feature = str_replace_all(Feature, "_X\\.","_") |>
-           str_replace_all("BIAS_CATEGORY_", "") |>
-           str_replace_all("\\.", " ") |>
-           str_to_title()) |>
+  # Readable labels for dummy-encoded / scaled features
+  mutate(Feature = case_when(
+    Feature == "GINI"          ~ "Gini coefficient",
+    Feature == "LOG_TOTAL_POP" ~ "log(state population)",
+    Feature == "LAW_LEVEL"     ~ "Hate crime law level",
+    Feature == "DATA_YEAR"     ~ "Year",
+    TRUE ~ Feature |>
+      str_remove("^BIAS_CATEGORY_") |>
+      str_replace_all("[._]+", " ") |>
+      str_squish() |>
+      (\(x) paste("Bias:", x))()
+  )) |>
+  filter(Feature != "Bias: new") |>   # step_novel placeholder level, never populated
   arrange(desc(Importance))
 
 add_result("4. Random Forest Feature Importance (Mean Decrease Accuracy):",
@@ -397,16 +399,17 @@ p17 <- ggplot(imp_df |> slice_max(Importance, n = 10) |>
   geom_col(alpha = 0.85, width = 0.7) +
   scale_fill_manual(values = c("TRUE" = "#B71C1C", "FALSE" = "#546E7A"),
                     guide = "none") +
-  scale_x_continuous(labels = number_format(accuracy = 0.001),
+  scale_x_continuous(labels = number_format(accuracy = 1),
                      expand = expansion(mult = c(0, 0.12))) +
-  labs(title    = "Random Forest Feature Importance (Top 10)",
-       subtitle = "Mean Decrease in Accuracy | LOG_TOTAL_POP = log(total state population)",
+  labs(title    = "Random Forest Feature Importance",
+       subtitle = "Mean decrease in accuracy (randomForest permutation importance)",
        x = "Mean Decrease Accuracy", y = NULL) +
   theme_hate()
 
 save_chart(p17, "17_feature_importance.png", width = 9, height = 5)
 
 
+## ---- model-comparison ----
 # ══════════════════════════════════════════════════════════════════════════════
 # Chart 16 — Model comparison
 # ══════════════════════════════════════════════════════════════════════════════
@@ -421,17 +424,19 @@ compare_df <- bind_rows(
   filter(.metric %in% c("accuracy", "kap")) |>
   select(Model, Metric = .metric, Value = .estimate)
 
-# Add F1 for both
-f1_dt <- f_meas(dt_preds, truth = IS_VIOLENT, estimate = .pred_class)$.estimate
-f1_rf <- f_meas(rf_preds, truth = IS_VIOLENT, estimate = .pred_class)$.estimate
+# Add F1 (violent class) and ROC AUC for both
+f1_dt  <- f_meas(dt_preds, truth = IS_VIOLENT, estimate = .pred_class)$.estimate
+f1_rf  <- f_meas(rf_preds, truth = IS_VIOLENT, estimate = .pred_class)$.estimate
+auc_dt <- roc_auc(dt_preds, truth = IS_VIOLENT, .pred_Violent)$.estimate
+auc_rf <- roc_auc(rf_preds, truth = IS_VIOLENT, .pred_Violent)$.estimate
 
 compare_df <- bind_rows(
   compare_df,
-  tibble(Model = "Decision Tree",             Metric = "f1", Value = f1_dt),
-  tibble(Model = "Random Forest (200 trees)", Metric = "f1", Value = f1_rf)
+  tibble(Model = "Decision Tree",             Metric = c("f1", "roc_auc"), Value = c(f1_dt, auc_dt)),
+  tibble(Model = "Random Forest (200 trees)", Metric = c("f1", "roc_auc"), Value = c(f1_rf, auc_rf))
 ) |>
-  mutate(Metric = factor(Metric, levels = c("accuracy","kap","f1"),
-                         labels = c("Accuracy","Kappa","F1 Score")))
+  mutate(Metric = factor(Metric, levels = c("accuracy","kap","f1","roc_auc"),
+                         labels = c("Accuracy","Kappa","F1 (violent)","ROC AUC")))
 
 p16 <- ggplot(compare_df, aes(x = Metric, y = Value, fill = Model)) +
   geom_col(position = "dodge", width = 0.55, alpha = 0.85) +
@@ -445,7 +450,8 @@ p16 <- ggplot(compare_df, aes(x = Metric, y = Value, fill = Model)) +
                      labels = percent_format(accuracy = 1),
                      expand = expansion(mult = c(0, 0.12))) +
   labs(title    = "Model Performance — Predicting Violent vs. Non-Violent Incident",
-       subtitle = "Test set (20% holdout), stratified split",
+       subtitle = sprintf("Test set (20%% holdout), stratified split | majority-class baseline accuracy = %.1f%%",
+                          100 * max(prop.table(table(df_test$IS_VIOLENT)))),
        x = NULL, y = "Score") +
   theme_hate() +
   theme(legend.position = "top")
@@ -453,6 +459,7 @@ p16 <- ggplot(compare_df, aes(x = Metric, y = Value, fill = Model)) +
 save_chart(p16, "16_model_comparison.png", width = 9, height = 5)
 
 
+## ---- report ----
 # ── Write report ───────────────────────────────────────────────────────────────
 report_path <- file.path(REPORTS_DIR, "ml_results.txt")
 writeLines(report_lines, report_path)

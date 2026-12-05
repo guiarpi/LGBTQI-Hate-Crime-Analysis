@@ -20,6 +20,7 @@
 # build_population_datasets.py if reference CSVs are missing).
 # =============================================================================
 
+## ---- setup ----
 library(tidyverse)
 library(scales)
 library(patchwork)
@@ -79,6 +80,7 @@ save_chart <- function(plot, filename, width = 10, height = 5) {
 }
 
 
+## ---- load ----
 # ── Load data ──────────────────────────────────────────────────────────────────
 message("Loading datasets…")
 full <- read_csv(file.path(DATA_DIR, "lgbtq_hate_crimes_full.csv"),
@@ -115,6 +117,7 @@ message(sprintf("  Full: %s rows (%d–%d) | State-year: %s rows",
 message("\nGenerating charts…")
 
 
+## ---- chart01 ----
 # ══════════════════════════════════════════════════════════════════════════════
 # Chart 01 — Annual incident count 1991–2024 with trend line + key events
 # ══════════════════════════════════════════════════════════════════════════════
@@ -152,6 +155,7 @@ p01 <- ggplot(yearly, aes(x = YEAR, y = INCIDENTS)) +
 save_chart(p01, "01_annual_trend.png", width = 12, height = 5)
 
 
+## ---- chart02 ----
 # ══════════════════════════════════════════════════════════════════════════════
 # Chart 02 — Stacked area: incidents by bias category over time
 # ══════════════════════════════════════════════════════════════════════════════
@@ -174,6 +178,7 @@ p02 <- ggplot(cat_year, aes(x = YEAR, y = INCIDENTS, fill = BIAS_CATEGORY)) +
 save_chart(p02, "02_subgroup_trend.png", width = 12, height = 6)
 
 
+## ---- chart03 ----
 # ══════════════════════════════════════════════════════════════════════════════
 # Chart 03 — Anti-Transgender & GNC zoom (2013–2024)
 # ══════════════════════════════════════════════════════════════════════════════
@@ -200,6 +205,7 @@ p03 <- ggplot(trans_data, aes(x = YEAR, y = INCIDENTS,
 save_chart(p03, "03_transgender_trend.png", width = 9, height = 4.5)
 
 
+## ---- chart04 ----
 # ══════════════════════════════════════════════════════════════════════════════
 # Chart 04 — Offense type breakdown
 # ══════════════════════════════════════════════════════════════════════════════
@@ -229,6 +235,7 @@ p04 <- ggplot(offense_counts,
 save_chart(p04, "04_offense_types.png", width = 10, height = 6)
 
 
+## ---- chart05 ----
 # ══════════════════════════════════════════════════════════════════════════════
 # Chart 05 — Regional breakdown over time
 # ══════════════════════════════════════════════════════════════════════════════
@@ -250,6 +257,7 @@ p05 <- ggplot(region_year,
 save_chart(p05, "05_regional_trend.png", width = 12, height = 5)
 
 
+## ---- chart06 ----
 # ══════════════════════════════════════════════════════════════════════════════
 # Chart 06 — Top 15 states by total incidents (full period)
 # ══════════════════════════════════════════════════════════════════════════════
@@ -271,6 +279,7 @@ p06 <- ggplot(top_states, aes(x = TOTAL_INCIDENTS, y = STATE_NAME)) +
 save_chart(p06, "06_top_states.png", width = 9, height = 7)
 
 
+## ---- chart07 ----
 # ══════════════════════════════════════════════════════════════════════════════
 # Chart 07 — Hate crime law: incident rate by protection level (box plot)
 # Track 2 — incidents per 100k LGBT residents (2012–2024)
@@ -311,6 +320,7 @@ if (!is.null(law_lookup)) {
 }
 
 
+## ---- chart08 ----
 # ══════════════════════════════════════════════════════════════════════════════
 # Chart 08 — Seasonality heatmap: month × bias category
 # ══════════════════════════════════════════════════════════════════════════════
@@ -339,6 +349,7 @@ p08 <- ggplot(heat_data,
 save_chart(p08, "08_seasonality_heatmap.png", width = 11, height = 5)
 
 
+## ---- chart09 ----
 # ══════════════════════════════════════════════════════════════════════════════
 # Chart 09 — Gini vs. incident rate: TWO-TRACK comparison
 # Left panel  — Track 1: rate per 100k total population (1991–2024)
@@ -425,6 +436,7 @@ if (nrow(sy_t2) >= 5) {
 }
 
 
+## ---- chart10 ----
 # ══════════════════════════════════════════════════════════════════════════════
 # Chart 10 — Violent crime share over time, by subgroup
 # ══════════════════════════════════════════════════════════════════════════════
@@ -454,7 +466,7 @@ p10 <- ggplot(viol_share,
   scale_y_continuous(labels = percent_format(scale = 1, accuracy = 1),
                      limits = c(0, 100)) +
   labs(title    = "Share of Violent Incidents by LGBTQI+ Subgroup (1991–2024)",
-       subtitle = "% of incidents classified as violent (assault, murder, robbery, arson)",
+       subtitle = "% of incidents involving physical violence against a person (assault, homicide, robbery, sexual offenses, kidnapping)",
        x = "Year", y = "% Violent Incidents") +
   theme_hate()
 

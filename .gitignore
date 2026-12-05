@@ -10,6 +10,9 @@ data/lgbtq_hate_crimes_enriched.csv
 
 # Kept deliberately (134 KB, primary Tableau source):
 #   data/state_year_aggregate.csv
+# Kept deliberately (official source extracts, ~150 KB, refreshed by
+# python/fetch_reference_sources.py):
+#   data/raw/*.csv
 # Kept deliberately (reference datasets built by the Python scripts):
 #   data/gini_index_1991_2024.csv
 #   data/total_population_1991_2024.csv
@@ -43,8 +46,10 @@ venv/
 # Packaged workbooks bundle their data and bloat the repo.
 # The unpackaged .twb is kept; .twbx is not.
 *.twbx
-# Tableau temp/backup artefacts
+# Tableau temp/backup/autosave artefacts
 *.twb.bak
+*.twbr
+.~*
 *.tde
 *.hyper
 

@@ -2,72 +2,166 @@
 LGBTQI+ HATE CRIME ANALYSIS — STATISTICAL FINDINGS
 ========================================================================
 
-Mann-Kendall Trend Test (Annual LGBTQI+ Incidents, 1991–2024)
-  S statistic : 324
-  Z score     : 4.7883
-  p-value     : 0.000002  *** Significant at 0.001
-  Sen's slope : +27.38 incidents/year
-  Interpretation: Statistically significant upward trend
+1. Mann-Kendall Trend Test (Annual LGBTQI+ Incidents, 1991–2024)
+   S statistic  : 324
+   Z score      : 4.7883
+   p-value      : 0.000002  *** Significant at 0.001
+   Sen's slope  : +27.38 incidents/year
+   Interpretation: Statistically significant upward trend
 ------------------------------------------------------------------------
 
-Welch's t-Test: Track 1 — per 100k total population (1991–2024)
-  No hate crime law  : n=726, mean=0.357
-  Has hate crime law : n=807, mean=0.773
-  t = -8.7627 | df = 899.7 | p = 0.0000  * Significant
-  Cohen's d = -0.437 (small effect size)
+2. Policy Impact — Welch's t-Test: Incidents per 100k total population (Track 1, 1991–2024)
+   No hate crime law  : n=648,  mean=0.348
+   Has hate crime law : n=885, mean=0.743
+   t-statistic : -9.0682
+   df          : 1034.2
+   p-value     : 0.0000  * Significant
+   Cohen's d   : 0.436 (small effect size)
+
+   Rate by law level (medians):
+     No law (0)               : 0.270
+     Covers sexual orient. (1): 0.391
+     Full protection (2)      : 0.601
 ------------------------------------------------------------------------
 
-Welch's t-Test: Track 2 — per 100k LGBT adults (2012–2024)
-  No hate crime law  : n=234, mean=10.346
-  Has hate crime law : n=396, mean=14.420
-  t = -3.9365 | df = 603.1 | p = 0.0001  * Significant
-  Cohen's d = -0.297 (small effect size)
+2. Policy Impact — Welch's t-Test: Incidents per 100k LGBT adults (Track 2, 2012–2024)
+   No hate crime law  : n=223,  mean=6.801
+   Has hate crime law : n=407, mean=11.318
+   t-statistic : -6.3930
+   df          : 596.5
+   p-value     : 0.0000  * Significant
+   Cohen's d   : 0.475 (small effect size)
+
+   Rate by law level (medians):
+     No law (0)               : 5.932
+     Covers sexual orient. (1): 5.547
+     Full protection (2)      : 10.041
 ------------------------------------------------------------------------
 
-4. Spearman Rank Correlations — Track 1:
+3. Subgroup Growth Rates (first recorded year → 2024)
+# A tibble: 5 × 6
+  BIAS_CATEGORY        FIRST_YEAR FIRST  LAST TOTAL_GROWTH  CAGR
+  <chr>                     <dbl> <int> <int>        <dbl> <dbl>
+1 Anti-Bisexual              1991     1    40        3900  11.8 
+2 Anti-Gay (Male)            1991   294  1080         267.  4.02
+3 Anti-LGBTQ (General)       1991    68   759        1016.  7.58
+4 Anti-Lesbian               1991    44   171         289.  4.2 
+5 Anti-Transgender           2013    23   362        1474. 28.5 
+------------------------------------------------------------------------
+
+4. Spearman Rank Correlations — Track 1 (1991–2024, total pop.):
                Incident Rate Gini Index Log Total Pop. Law Level
-Incident Rate          1.000     -0.063         -0.167     0.290
-Gini Index            -0.063      1.000          0.506     0.235
-Log Total Pop.        -0.167      0.506          1.000     0.115
-Law Level              0.290      0.235          0.115     1.000
-4. Spearman Rank Correlations — Track 2:
+Incident Rate          1.000      0.059         -0.168     0.343
+Gini Index             0.059      1.000          0.206     0.255
+Log Total Pop.        -0.168      0.206          1.000     0.063
+Law Level              0.343      0.255          0.063     1.000
+
+4. Spearman Rank Correlations — Track 2 (2012–2024, LGBT adults):
                Incident Rate Gini Index Log Total Pop. Law Level
-Incident Rate          1.000     -0.134         -0.128     0.107
-Gini Index            -0.134      1.000          0.529     0.246
-Log Total Pop.        -0.128      0.529          1.000     0.210
-Law Level              0.107      0.246          0.210     1.000
+Incident Rate          1.000      0.065         -0.036     0.311
+Gini Index             0.065      1.000          0.328     0.190
+Log Total Pop.        -0.036      0.328          1.000     0.063
+Law Level              0.311      0.190          0.063     1.000
 ------------------------------------------------------------------------
 
-5. OLS — Track 1 — per 100k total pop. (1991–2024)
-   R²=0.2828 | Adj.R²=0.2809 | n=1533
-# A tibble: 5 × 5
-  term             estimate std.error statistic  p.value
-  <chr>               <dbl>     <dbl>     <dbl>    <dbl>
-1 (Intercept)      -1.85      0.508       -3.64 2.77e- 4
-2 GINI_COEFFICIENT 17.6       1.11        15.9  4.98e-53
-3 LOG_TOTAL_POP    -0.393     0.0226     -17.4  6.86e-62
-4 LAW_LEVEL         0.306     0.0339       9.02 5.42e-19
-5 YEAR_C            0.00239   0.00235      1.02 3.08e- 1
+5. OLS Regression — Track 1 — per 100k total pop. (1991–2024)
+   R²      : 0.1575
+   Adj. R² : 0.1553
+   n       : 1533
+
+# A tibble: 5 × 6
+  term             estimate std.error statistic  p.value sig  
+  <chr>               <dbl>     <dbl>     <dbl>    <dbl> <chr>
+1 (Intercept)       2.47      0.483       5.11  3.63e- 7 "***"
+2 GINI_COEFFICIENT  3.32      0.712       4.67  3.31e- 6 "***"
+3 LOG_TOTAL_POP    -0.273     0.0233    -11.7   1.91e-30 "***"
+4 LAW_LEVEL         0.336     0.0310     10.8   1.80e-26 "***"
+5 YEAR_C           -0.00133   0.00275    -0.483 6.29e- 1 ""   
 ------------------------------------------------------------------------
 
-5. OLS — Track 2 — per 100k LGBT adults (2012–2024)
-   R²=0.2763 | Adj.R²=0.2717 | n=630
-# A tibble: 5 × 5
-  term             estimate std.error statistic  p.value
-  <chr>               <dbl>     <dbl>     <dbl>    <dbl>
-1 (Intercept)       -30.0      12.6      -2.38  1.78e- 2
-2 GINI_COEFFICIENT  310.       28.5      10.9   2.65e-25
-3 LOG_TOTAL_POP      -6.87      0.550   -12.5   4.18e-32
-4 LAW_LEVEL           3.65      0.741     4.92  1.10e- 6
-5 YEAR_C              0.119     0.137     0.869 3.85e- 1
+5. OLS Regression — Track 2 — per 100k LGBT adults (2012–2024)
+   R²      : 0.2038
+   Adj. R² : 0.1987
+   n       : 630
+
+# A tibble: 5 × 6
+  term             estimate std.error statistic  p.value sig  
+  <chr>               <dbl>     <dbl>     <dbl>    <dbl> <chr>
+1 (Intercept)        15.9       7.38       2.15 3.20e- 2 *    
+2 GINI_COEFFICIENT   51.4      11.1        4.63 4.46e- 6 ***  
+3 LOG_TOTAL_POP      -2.70      0.396     -6.81 2.30e-11 ***  
+4 LAW_LEVEL           3.44      0.457      7.51 2.01e-13 ***  
+5 YEAR_C              0.573     0.103      5.58 3.54e- 8 ***  
 ------------------------------------------------------------------------
 
-6. Chi-Square — Season × Violent/Non-violent
-   χ²=12.7106 | df=3 | p=0.005306
+5b. Robustness — Track 1 — per 100k total pop. (1991–2024)
+   (i) Pooled OLS, state-clustered SEs:
+# A tibble: 5 × 6
+  term             estimate cluster_se statistic p.value sig  
+  <chr>               <dbl>      <dbl>     <dbl>   <dbl> <chr>
+1 (Intercept)       2.47       0.942       2.62   0.0116 "*"  
+2 GINI_COEFFICIENT  3.32       3.63        0.916  0.364  ""   
+3 LOG_TOTAL_POP    -0.273      0.172      -1.59   0.119  ""   
+4 LAW_LEVEL         0.336      0.137       2.46   0.0176 "*"  
+5 YEAR_C           -0.00133    0.00340    -0.390  0.698  ""   
+
+   (ii) Two-way FE (state + year dummies, not shown), state-clustered SEs | n = 1533, states = 51
+# A tibble: 4 × 6
+  term             estimate cluster_se statistic p.value sig  
+  <chr>               <dbl>      <dbl>     <dbl>   <dbl> <chr>
+1 (Intercept)         0.188      5.54     0.0340  0.973  ""   
+2 GINI_COEFFICIENT    2.73       1.50     1.81    0.0759 ""   
+3 LOG_TOTAL_POP      -0.128      0.336   -0.382   0.704  ""   
+4 LAW_LEVEL          -0.114      0.144   -0.791   0.432  ""   
+------------------------------------------------------------------------
+
+5b. Robustness — Track 2 — per 100k LGBT adults (2012–2024)
+   (i) Pooled OLS, state-clustered SEs:
+# A tibble: 5 × 6
+  term             estimate cluster_se statistic    p.value sig  
+  <chr>               <dbl>      <dbl>     <dbl>      <dbl> <chr>
+1 (Intercept)        15.9       15.5        1.02 0.311      ""   
+2 GINI_COEFFICIENT   51.4       48.4        1.06 0.293      ""   
+3 LOG_TOTAL_POP      -2.70       2.22      -1.22 0.230      ""   
+4 LAW_LEVEL           3.44       1.26       2.72 0.00899    "**" 
+5 YEAR_C              0.573      0.109      5.26 0.00000304 "***"
+
+   (ii) Two-way FE (state + year dummies, not shown), state-clustered SEs | n = 630, states = 51
+# A tibble: 4 × 6
+  term             estimate cluster_se statistic p.value sig  
+  <chr>               <dbl>      <dbl>     <dbl>   <dbl> <chr>
+1 (Intercept)      -163.        351.      -0.465   0.644 ""   
+2 GINI_COEFFICIENT   17.8        45.9      0.388   0.700 ""   
+3 LOG_TOTAL_POP      10.3        22.4      0.461   0.647 ""   
+4 LAW_LEVEL           0.861       1.28     0.672   0.504 ""   
+------------------------------------------------------------------------
+
+5c. Robustness — ACS Gini instead of Frank Gini (Track 1, 2010–2024 excl. 2020) | n = 677
+# A tibble: 5 × 6
+  term             estimate cluster_se statistic p.value sig  
+  <chr>               <dbl>      <dbl>     <dbl>   <dbl> <chr>
+1 (Intercept)      -5.74        4.48      -1.28   0.206  ""   
+2 GINI_COEFFICIENT 31.0        19.3        1.60   0.115  ""   
+3 LOG_TOTAL_POP    -0.547       0.316     -1.73   0.0901 ""   
+4 LAW_LEVEL         0.316       0.123      2.57   0.0131 "*"  
+5 YEAR_C            0.00386     0.0110     0.351  0.727  ""   
+------------------------------------------------------------------------
+
+6a. Goodness-of-fit — incidents by season vs. days in season
+   χ² = 698.98  |  df = 3  |  p = 3.5e-151
+   Incidents per day: Spring 3.6 | Summer 4.2 | Fall 3.8 | Winter 2.9
+------------------------------------------------------------------------
+
+6b. Chi-Square Test of Independence — Season × Violent/Non-violent Offense
+   χ² = 7.8125  |  df = 3  |  p = 0.050049
+   Violent share does not differ significantly by season
+   Cramér's V = 0.013 (effect size; < 0.1 is negligible)
+
+   Observed counts:
        Non-violent Violent
-Spring        5834    5455
-Summer        6653    6441
-Fall          6228    5672
-Winter        4799    4236
+Spring        5860    5429
+Summer        6699    6395
+Fall          6230    5670
+Winter        4787    4248
 ------------------------------------------------------------------------
 
