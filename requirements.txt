@@ -1,4 +1,0 @@
-# Only needed for python/fetch_reference_sources.py (refreshing data/raw/).
-# The build_*.py scripts use the standard library only.
-openpyxl>=3.1
-pypdf>=4.0

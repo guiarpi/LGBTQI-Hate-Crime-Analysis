@@ -12,7 +12,7 @@ This project analyses LGBTQI+-motivated hate crime incidents reported to the FBI
 2. Do state hate crime laws, income inequality or population size explain differences in recorded rates between states?
 3. Can state-level context predict whether an individual incident is violent?
 
-It covers the full lifecycle: reproducible data acquisition from official sources (Python), a cleaning and feature-engineering pipeline, EDA, statistical testing with robustness checks, machine learning (R / tidymodels), and an interactive Tableau dashboard.
+It covers the full lifecycle in R: reproducible data acquisition from official sources, a cleaning and feature-engineering pipeline, EDA, statistical testing with robustness checks, and machine learning with tidymodels, plus an interactive Tableau dashboard.
 
 ---
 
@@ -32,6 +32,23 @@ It covers the full lifecycle: reproducible data acquisition from official source
 
 **7. Washington, D.C. is an extreme outlier in every per-capita view.** K-Means isolates it in its own 21-observation cluster (mean 7.6 incidents per 100k vs. ≤ 0.55 for the other three clusters). It's a city with a small resident denominator, a large commuter and visitor population, and dense reporting.
 
+### At a glance
+
+![Annual recorded LGBTQI+ hate crime incidents, 1991–2024](charts/01_annual_trend.png)
+
+| Law coverage vs. recorded rate | Model performance |
+|---|---|
+| ![Median rate by state law coverage](charts/13_law_comparison_bar.png) | ![Decision tree vs. random forest on the test set](charts/16_model_comparison.png) |
+
+All 17 charts are in [`charts/`](charts/). The full analysis, with code and commentary, is in four rendered notebooks:
+
+| Notebook | Covers |
+|---|---|
+| [01 · Data pipeline](https://guiarpi.github.io/LGBTQI-Hate-Crime-Analysis/notebooks/01_data_pipeline.html) | Cleaning, bias categories, violence flag, state × year panel |
+| [02 · Exploratory analysis](https://guiarpi.github.io/LGBTQI-Hate-Crime-Analysis/notebooks/02_eda.html) | Trends, subgroups, states, seasonality (charts 01–10) |
+| [03 · Statistical analysis](https://guiarpi.github.io/LGBTQI-Hate-Crime-Analysis/notebooks/03_statistical_analysis.html) | Trend tests, law and inequality models, robustness checks |
+| [04 · Machine learning](https://guiarpi.github.io/LGBTQI-Hate-Crime-Analysis/notebooks/04_ml_models.html) | K-Means, decision tree, random forest |
+
 ---
 
 ## Validation & Corrections (December 2026)
@@ -42,7 +59,7 @@ A full audit of this project found and fixed the following issues. They're liste
 |---|---|---|
 | The FBI label *"Anti-Lesbian, Gay, Bisexual, or Transgender (Mixed Group)"* matched the `transgender` rule first | ~9,800 mixed-group incidents were counted as anti-transgender, including 68 "anti-transgender" incidents in 1991, before the category existed | Mixed-group label is removed before single-group matching; Anti-Transgender now starts in 2013 |
 | ML outcome factor had `Non-violent` as the first level | yardstick scored the wrong class: reported ROC AUC was 1 − AUC (0.32 instead of ~0.68), and CV tuned F1 for the non-violent class | `Violent` is now the first level |
-| Reference covariates were not traceable to their stated sources (Gini, population, LGBT share) | e.g. Alabama 1991 Gini 0.470 vs. 0.558 published; 2021–24 population extrapolated; LGBT shares off by up to 3 points | All rebuilt from official files ([`fetch_reference_sources.py`](python/fetch_reference_sources.py)); extracts committed in `data/raw/` |
+| Reference covariates were not traceable to their stated sources (Gini, population, LGBT share) | e.g. Alabama 1991 Gini 0.470 vs. 0.558 published; 2021–24 population extrapolated; LGBT shares off by up to 3 points | All rebuilt from official files ([`00_fetch_reference_sources.R`](R/00_fetch_reference_sources.R)); extracts committed in `data/raw/` |
 | Hate crime law panel misclassified 28 states in at least one year (17 still wrong in 2024) | e.g. Utah (2019) and Colorado/Oregon/Vermont gender-identity coverage missing; Alaska, North Carolina and Pennsylvania (post-2008) coded as covered | Rebuilt from MAP + the Wikipedia timeline, with source conflicts documented per state |
 | "Within-state" interpretation of the law effect was asserted but untested | Overclaim | Added state-clustered SEs and two-way fixed effects |
 | Seasonality claim cited a test of violent *share* by season | Test didn't answer the question asked | Added a goodness-of-fit test on seasonal counts |
@@ -74,14 +91,9 @@ A full audit of this project found and fixed the following issues. They're liste
 ```
 LGBTQI-Hate-Crime-Analysis/
 │
-├── python/                          ← Reference data (run once)
-│   ├── fetch_reference_sources.py       Downloads official sources → data/raw/ (network)
-│   ├── build_gini_dataset.py            data/raw → data/gini_index_1991_2024.csv
-│   ├── build_population_datasets.py     data/raw → total + LGBT population CSVs
-│   ├── build_law_panel.py               Sourced law table → data/state_law_panel.csv
-│   └── build_law_dataset.py             Context catalogue of LGBT laws (not used in models; unverified)
-│
-├── R/                               ← Analysis. The .R scripts are the single source of truth;
+├── R/                               ← Everything runs in R. The .R scripts are the single source of truth;
+│   ├── 00_fetch_reference_sources.R     Downloads official sources → data/raw/ (optional, needs internet)
+│   ├── 00_build_reference_data.R        data/raw/ → Gini, population and law panels (offline)
 │   ├── 01_data_pipeline.R/.Rmd          each .Rmd pulls its code from the matching .R via
 │   ├── 02_eda.R/.Rmd                    knitr::read_chunk() and adds the narrative.
 │   ├── 03_statistical_analysis.R/.Rmd
@@ -95,13 +107,12 @@ LGBTQI-Hate-Crime-Analysis/
 │   ├── raw/                             Official source extracts (committed, ~150 KB)
 │   ├── hate_crime.csv                   FBI UCR master file (download separately, gitignored)
 │   ├── gini_index_1991_2024.csv         ┐
-│   ├── total_population_1991_2024.csv   │ built by python/
+│   ├── total_population_1991_2024.csv   │ built by 00_build_reference_data.R
 │   ├── lgbt_population_2012_2024.csv    │
 │   ├── state_law_panel.csv              ┘
 │   ├── state_year_aggregate.csv         Pipeline output, Tableau source (committed)
 │   └── lgbtq_hate_crimes_*.csv          Pipeline outputs (gitignored)
 ├── docs/                            ← Source citations
-├── requirements.txt                 ← Python deps for the fetch script only
 └── archive/                         ← Artefacts from the original 2024 college submission
 ```
 
@@ -134,20 +145,19 @@ The FBI master file (~68 MB, 265k rows) is not tracked. Download *Hate Crime Sta
 install.packages(c("tidyverse", "tidymodels", "scales", "patchwork", "RColorBrewer",
                    "broom", "rpart", "rpart.plot", "randomForest", "cluster",
                    "factoextra", "rmarkdown", "knitr"))
-```
 
-Python 3.9+. The build scripts use only the standard library; `fetch_reference_sources.py` additionally needs `pip install -r requirements.txt`.
+# Only for R/00_fetch_reference_sources.R (refreshing data/raw/)
+install.packages(c("readxl", "jsonlite", "pdftools"))
+```
 
 ### 3. Execution order (from the repository root)
 
 ```bash
 # Optional — only to refresh data/raw/ from the official sources (needs internet)
-python3 python/fetch_reference_sources.py
+Rscript R/00_fetch_reference_sources.R
 
 # Build reference datasets (offline)
-python3 python/build_gini_dataset.py
-python3 python/build_population_datasets.py
-python3 python/build_law_panel.py
+Rscript R/00_build_reference_data.R
 
 # Analysis
 Rscript R/01_data_pipeline.R          # ~5 s
@@ -203,6 +213,7 @@ Parked deliberately. Each is scoped so it could be picked up on its own.
 - **Event-study design for law adoption.** Estimate leads and lags around adoption with a staggered-adoption estimator (e.g. Callaway–Sant'Anna) to test properly whether recording rises *after* a law, rather than relying on one fixed-effects coefficient.
 - **Control for reporting coverage.** Add each state's share of population covered by agencies submitting to the UCR (available from the FBI participation tables), the main confounder of every between-state comparison.
 - **Year-varying LGBT denominator.** Combine Gallup's published annual national series with the Williams state cross-section, with sensitivity analysis.
+- **Autocorrelation-robust trend test.** Annual counts are serially correlated; a modified Mann-Kendall (Hamed–Rao) or block bootstrap would give a more conservative p-value.
 - **Bias-category robustness.** Re-run subgroup trends with each multi-bias incident counted once per group rather than assigned to a single group.
 
 **Machine learning**
@@ -213,7 +224,6 @@ Parked deliberately. Each is scoped so it could be picked up on its own.
 **Engineering**
 - **Pin R package versions** with `renv`, and add a `Makefile` (or `targets` pipeline) so one command rebuilds everything.
 - **CI on GitHub Actions** using a small synthetic `hate_crime.csv` fixture, with data-validation tests: row counts, no anti-transgender incidents before 2013, rates non-negative, 51 states × 34 years in every reference panel.
-- **Re-verify `state_lgbt_laws.csv`** (the broad law catalogue) against MAP, or retire it.
 - **2026 SRS Master File:** test the fixed-width parser against a real file and append parsed rows *before* aggregation rather than after.
 - **Tableau Public:** publish the workbook and link it here; switch the data connection to relative paths.
 
@@ -230,3 +240,9 @@ This is a complete rebuild of a project first completed at the National College 
 - adds formal inference with robustness checks (clustered SEs, two-way fixed effects);
 - uses tidymodels with cross-validated tuning;
 - adds a Tableau dashboard and reproducible notebooks.
+
+---
+
+## License
+
+Code is released under the [MIT License](LICENSE). The data belongs to its publishers (FBI, US Census Bureau, M. W. Frank, Williams Institute, Movement Advancement Project) and remains under their terms.

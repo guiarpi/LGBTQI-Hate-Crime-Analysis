@@ -8,8 +8,7 @@
 #   Track 2 — RATE_PER_100K_LGBT  : per 100k LGBT adults (2012+ only)
 #
 #   K-Means clustering uses Track 1 (RATE_PER_100K_TOTAL) so all years are included.
-#   ML classification uses LOG_TOTAL_POP as the population feature (all years),
-#   with LOG_LGBT_POP included as an optional secondary feature for 2012+ rows.
+#   ML classification uses LOG_TOTAL_POP as the population feature (all years).
 #
 # Models (all via tidymodels framework):
 #   1. K-Means clustering  — state-year risk profiles
@@ -20,8 +19,6 @@
 # Required packages:
 #   tidymodels, tidyverse, rpart, rpart.plot, randomForest,
 #   cluster, factoextra, scales, patchwork
-#
-# NOTE: caret equivalents are shown in comments throughout.
 # =============================================================================
 
 # install packages if not already installed
@@ -90,7 +87,7 @@ sy <- read_csv(file.path(DATA_DIR, "state_year_aggregate.csv"),
   )
 
 # Time-varying law panel — authoritative LAW_LEVEL per state × year
-# Source: state_law_panel.csv (built by build_law_panel.py, MAP data)
+# Source: state_law_panel.csv (built by 00_build_reference_data.R; MAP + Wikipedia timeline)
 law_panel_ml <- tryCatch(
   read_csv(file.path(DATA_DIR, "state_law_panel.csv"), show_col_types = FALSE) |>
     rename(STATE_NAME = State, DATA_YEAR = Year) |>
@@ -248,11 +245,6 @@ rec <- recipe(IS_VIOLENT ~ ., data = df_train) |>
   step_dummy(BIAS_CATEGORY, one_hot = FALSE) |>
   step_normalize(GINI, LOG_TOTAL_POP, DATA_YEAR)
 
-# NOTE (caret equivalent):
-#   ctrl <- trainControl(method = "cv", number = 5)
-#   model <- train(IS_VIOLENT ~ ., data = df_train,
-#                  method = "rpart", trControl = ctrl,
-#                  preProcess = c("center","scale"))
 
 
 ## ---- decision-tree ----
@@ -468,31 +460,3 @@ message("\n✓ ML analysis complete.")
 message(sprintf("  Report → %s", report_path))
 message("  Charts → 15_kmeans_clusters.png, 16_model_comparison.png,")
 message("             17_feature_importance.png")
-
-# =============================================================================
-# caret EQUIVALENTS (uncomment to use instead of tidymodels)
-# =============================================================================
-# library(caret)
-#
-# ctrl <- trainControl(method = "cv", number = 5,
-#                      classProbs = TRUE, summaryFunction = twoClassSummary)
-#
-# # Decision tree
-# dt_caret <- train(IS_VIOLENT ~ BIAS_CATEGORY + LAW_LEVEL + GINI +
-#                     LOG_LGBT_POP + DATA_YEAR,
-#                   data      = df_train,
-#                   method    = "rpart",
-#                   trControl = ctrl,
-#                   metric    = "ROC",
-#                   preProcess = c("center", "scale"))
-# confusionMatrix(predict(dt_caret, df_test), df_test$IS_VIOLENT)
-#
-# # Random Forest
-# rf_caret <- train(IS_VIOLENT ~ .,
-#                   data      = df_train,
-#                   method    = "rf",
-#                   ntree     = 200,
-#                   trControl = ctrl,
-#                   metric    = "ROC")
-# confusionMatrix(predict(rf_caret, df_test), df_test$IS_VIOLENT)
-# varImp(rf_caret)

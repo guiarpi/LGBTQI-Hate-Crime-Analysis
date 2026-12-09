@@ -11,13 +11,12 @@ data/lgbtq_hate_crimes_enriched.csv
 # Kept deliberately (134 KB, primary Tableau source):
 #   data/state_year_aggregate.csv
 # Kept deliberately (official source extracts, ~150 KB, refreshed by
-# python/fetch_reference_sources.py):
+# R/00_fetch_reference_sources.R):
 #   data/raw/*.csv
-# Kept deliberately (reference datasets built by the Python scripts):
+# Kept deliberately (reference datasets built by R/00_build_reference_data.R):
 #   data/gini_index_1991_2024.csv
 #   data/total_population_1991_2024.csv
 #   data/lgbt_population_2012_2024.csv
-#   data/state_lgbt_laws.csv
 #   data/state_law_panel.csv
 
 # ── R / RStudio ──────────────────────────────────────────────────────
@@ -34,13 +33,6 @@ data/lgbtq_hate_crimes_enriched.csv
 !charts/
 .knit.md
 .utf8.md
-
-# ── Python ───────────────────────────────────────────────────────────
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.ipynb_checkpoints/
 
 # ── Tableau ──────────────────────────────────────────────────────────
 # Packaged workbooks bundle their data and bloat the repo.

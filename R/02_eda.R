@@ -16,8 +16,7 @@
 #            Used for policy and inequality analysis where community exposure
 #            is the appropriate denominator.
 #
-# Run 01_data_pipeline.R first (then build_gini_dataset.py +
-# build_population_datasets.py if reference CSVs are missing).
+# Run 00_build_reference_data.R and then 01_data_pipeline.R first.
 # =============================================================================
 
 ## ---- setup ----
@@ -96,7 +95,7 @@ sy <- read_csv(file.path(DATA_DIR, "state_year_aggregate.csv"),
                show_col_types = FALSE)
 
 # Time-varying law level lookup — one row per state × year (1991–2024)
-# Source: state_law_panel.csv (built by build_law_panel.py, MAP data)
+# Source: state_law_panel.csv (built by 00_build_reference_data.R; MAP + Wikipedia timeline)
 # Level 0 = no hate crime law covering LGBTQI+
 # Level 1 = covers sexual orientation only
 # Level 2 = full protection (sexual orientation + gender identity)
@@ -422,11 +421,11 @@ if (nrow(sy_t2) >= 5) {
 
 } else {
   # Track 2 data not yet available — save Track 1 only with a note
-  message("  Note: Track 2 (RATE_PER_100K_LGBT) unavailable — run build_population_datasets.py to enable.")
+  message("  Note: Track 2 (RATE_PER_100K_LGBT) unavailable — run 00_build_reference_data.R to enable.")
   p09 <- p09a +
     plot_annotation(
       title    = "Income Inequality (Gini) vs. LGBTQI+ Hate Crime Rate",
-      subtitle = "Track 1 only (per 100k total pop.) — run build_population_datasets.py to add Track 2",
+      subtitle = "Track 1 only (per 100k total pop.) — run 00_build_reference_data.R to add Track 2",
       theme    = theme(
         plot.title    = element_text(face = "bold", size = 13),
         plot.subtitle = element_text(size = 10, colour = "#B71C1C")

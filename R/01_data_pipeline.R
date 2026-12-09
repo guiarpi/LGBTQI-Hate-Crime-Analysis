@@ -3,7 +3,7 @@
 # =============================================================================
 # Author : Guilherme Arpi
 # Dataset: FBI UCR Hate Crime Statistics (1991-2024)
-# Reference data (built by python/build_*.py from data/raw/):
+# Reference data (built by 00_build_reference_data.R from data/raw/):
 #          Frank state Gini panel (IRS-based), Census PEP population,
 #          Williams Institute LGBT adult share, MAP/Wikipedia hate crime law panel
 #
@@ -42,10 +42,10 @@ INCLUDE_2026_SRS <- FALSE
 SRS_FILE <- file.path(BASE_DIR, "data", "2026_HC_NATIONAL_MASTER_FILE.txt")
 
 RAW_FBI       <- file.path(BASE_DIR, "data", "hate_crime.csv")
-RAW_GINI      <- file.path(BASE_DIR, "data", "gini_index_1991_2024.csv")       # built by build_gini_dataset.py
-RAW_POP_TOT   <- file.path(BASE_DIR, "data", "total_population_1991_2024.csv") # built by build_population_datasets.py
-RAW_POP_LGBT  <- file.path(BASE_DIR, "data", "lgbt_population_2012_2024.csv")  # built by build_population_datasets.py
-RAW_LAW_PANEL <- file.path(BASE_DIR, "data", "state_law_panel.csv")            # built by build_law_panel.py
+RAW_GINI      <- file.path(BASE_DIR, "data", "gini_index_1991_2024.csv")       # built by 00_build_reference_data.R
+RAW_POP_TOT   <- file.path(BASE_DIR, "data", "total_population_1991_2024.csv") # built by 00_build_reference_data.R
+RAW_POP_LGBT  <- file.path(BASE_DIR, "data", "lgbt_population_2012_2024.csv")  # built by 00_build_reference_data.R
+RAW_LAW_PANEL <- file.path(BASE_DIR, "data", "state_law_panel.csv")            # built by 00_build_reference_data.R
 DATA_DIR      <- file.path(BASE_DIR, "data")
 dir.create(DATA_DIR, showWarnings = FALSE, recursive = TRUE)
 
@@ -246,7 +246,7 @@ pop_total <- read_csv(RAW_POP_TOT, show_col_types = FALSE) |>
   rename(STATE_NAME = State, DATA_YEAR = Year, TOTAL_POPULATION = Total_Population)
 
 # Track 2 denominator: LGBT adult population % (2012–2024 only)
-# Note: pre-2012 data does not exist — see build_population_datasets.py for methodology
+# Note: pre-2012 data does not exist — see 00_build_reference_data.R for methodology
 pop_lgbt <- read_csv(RAW_POP_LGBT, show_col_types = FALSE) |>
   rename(STATE_NAME = State, DATA_YEAR = Year, LGBT_PCT = LGBT_Pct)
 
@@ -347,7 +347,7 @@ enriched <- df |>
   # Join LGBT population fraction (Track 2 denominator, 2012+ only)
   left_join(pop_lgbt,   by = c("DATA_YEAR", "STATE_NAME")) |>
   # Join time-varying law panel (LAW_LEVEL specific to each state × year)
-  # Source: build_law_panel.py (Movement Advancement Project)
+  # Source: 00_build_reference_data.R (MAP + Wikipedia timeline)
   left_join(law_panel |> select(STATE_NAME, DATA_YEAR, LAW_LEVEL, HC_LAW_SO, HC_LAW_GI),
             by = c("STATE_NAME", "DATA_YEAR")) |>
   mutate(

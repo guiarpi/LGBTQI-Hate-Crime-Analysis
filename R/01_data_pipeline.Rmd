@@ -34,7 +34,7 @@ This notebook ingests the raw FBI Uniform Crime Reporting (UCR) hate crime file,
 | `data/lgbt_population_2012_2024.csv` | Williams Institute LGBT adult share (BRFSS 2020–21), held constant 2012–2024 |
 | `data/state_law_panel.csv` | Hate crime law coverage per state × year (MAP + Wikipedia timeline) |
 
-All reference files are built by `python/build_*.py` from official extracts committed in `data/raw/`.
+All reference files are built by `R/00_build_reference_data.R` from official extracts committed in `data/raw/`.
 
 **Outputs**
 

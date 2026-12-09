@@ -5,9 +5,9 @@
 #
 # Two-track normalisation strategy
 #   Track 1 — RATE_PER_100K_TOTAL  : per 100k total population, 1991–2024
-#              (Census intercensal estimates, all years available)
+#              (Census Population Estimates Program, all years available)
 #   Track 2 — RATE_PER_100K_LGBT   : per 100k LGBT adults, 2012–2024 only
-#              (Williams Institute / Gallup / BRFSS; pre-2012 data unavailable)
+#              (Williams Institute 2020–21 state share, held constant)
 #
 # Tests performed:
 #   1. Mann-Kendall trend test     — monotonic trend in annual incidents (1991–2024)
@@ -93,7 +93,7 @@ sy <- read_csv(file.path(DATA_DIR, "state_year_aggregate.csv"),
   rename_with(str_to_upper)
 
 # Time-varying law-level lookup — one row per state × year (1991–2024)
-# Source: state_law_panel.csv (built by build_law_panel.py, MAP data)
+# Source: state_law_panel.csv (built by 00_build_reference_data.R; MAP + Wikipedia timeline)
 law_lookup <- tryCatch(
   read_csv(file.path(DATA_DIR, "state_law_panel.csv"), show_col_types = FALSE) |>
     rename(STATE_NAME = State, DATA_YEAR = Year) |>

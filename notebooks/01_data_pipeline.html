@@ -11,7 +11,7 @@
 
 <meta name="author" content="Guilherme Arpi" />
 
-<meta name="date" content="2026-12-05" />
+<meta name="date" content="2026-12-09" />
 
 <title>LGBTQI+ Hate Crime Analysis — 01: Data Pipeline</title>
 
@@ -2940,7 +2940,7 @@ border-radius: 0px;
 <h1 class="title toc-ignore">LGBTQI+ Hate Crime Analysis — 01: Data
 Pipeline</h1>
 <h4 class="author">Guilherme Arpi</h4>
-<h4 class="date">2026-12-05</h4>
+<h4 class="date">2026-12-09</h4>
 
 </div>
 
@@ -2989,8 +2989,9 @@ timeline)</td>
 </tr>
 </tbody>
 </table>
-<p>All reference files are built by <code>python/build_*.py</code> from
-official extracts committed in <code>data/raw/</code>.</p>
+<p>All reference files are built by
+<code>R/00_build_reference_data.R</code> from official extracts
+committed in <code>data/raw/</code>.</p>
 <p><strong>Outputs</strong></p>
 <table>
 <colgroup>
@@ -3033,10 +3034,10 @@ input</td>
 <span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>SRS_FILE <span class="ot">&lt;-</span> <span class="fu">file.path</span>(BASE_DIR, <span class="st">&quot;data&quot;</span>, <span class="st">&quot;2026_HC_NATIONAL_MASTER_FILE.txt&quot;</span>)</span>
 <span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a></span>
 <span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>RAW_FBI       <span class="ot">&lt;-</span> <span class="fu">file.path</span>(BASE_DIR, <span class="st">&quot;data&quot;</span>, <span class="st">&quot;hate_crime.csv&quot;</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>RAW_GINI      <span class="ot">&lt;-</span> <span class="fu">file.path</span>(BASE_DIR, <span class="st">&quot;data&quot;</span>, <span class="st">&quot;gini_index_1991_2024.csv&quot;</span>)       <span class="co"># built by build_gini_dataset.py</span></span>
-<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>RAW_POP_TOT   <span class="ot">&lt;-</span> <span class="fu">file.path</span>(BASE_DIR, <span class="st">&quot;data&quot;</span>, <span class="st">&quot;total_population_1991_2024.csv&quot;</span>) <span class="co"># built by build_population_datasets.py</span></span>
-<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a>RAW_POP_LGBT  <span class="ot">&lt;-</span> <span class="fu">file.path</span>(BASE_DIR, <span class="st">&quot;data&quot;</span>, <span class="st">&quot;lgbt_population_2012_2024.csv&quot;</span>)  <span class="co"># built by build_population_datasets.py</span></span>
-<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a>RAW_LAW_PANEL <span class="ot">&lt;-</span> <span class="fu">file.path</span>(BASE_DIR, <span class="st">&quot;data&quot;</span>, <span class="st">&quot;state_law_panel.csv&quot;</span>)            <span class="co"># built by build_law_panel.py</span></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>RAW_GINI      <span class="ot">&lt;-</span> <span class="fu">file.path</span>(BASE_DIR, <span class="st">&quot;data&quot;</span>, <span class="st">&quot;gini_index_1991_2024.csv&quot;</span>)       <span class="co"># built by 00_build_reference_data.R</span></span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>RAW_POP_TOT   <span class="ot">&lt;-</span> <span class="fu">file.path</span>(BASE_DIR, <span class="st">&quot;data&quot;</span>, <span class="st">&quot;total_population_1991_2024.csv&quot;</span>) <span class="co"># built by 00_build_reference_data.R</span></span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a>RAW_POP_LGBT  <span class="ot">&lt;-</span> <span class="fu">file.path</span>(BASE_DIR, <span class="st">&quot;data&quot;</span>, <span class="st">&quot;lgbt_population_2012_2024.csv&quot;</span>)  <span class="co"># built by 00_build_reference_data.R</span></span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a>RAW_LAW_PANEL <span class="ot">&lt;-</span> <span class="fu">file.path</span>(BASE_DIR, <span class="st">&quot;data&quot;</span>, <span class="st">&quot;state_law_panel.csv&quot;</span>)            <span class="co"># built by 00_build_reference_data.R</span></span>
 <span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>DATA_DIR      <span class="ot">&lt;-</span> <span class="fu">file.path</span>(BASE_DIR, <span class="st">&quot;data&quot;</span>)</span>
 <span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a><span class="fu">dir.create</span>(DATA_DIR, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 </div>
@@ -3277,7 +3278,7 @@ classes it as a property crime), as is intimidation.</li>
 <span id="cb22-7"><a href="#cb22-7" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">STATE_NAME =</span> State, <span class="at">DATA_YEAR =</span> Year, <span class="at">TOTAL_POPULATION =</span> Total_Population)</span>
 <span id="cb22-8"><a href="#cb22-8" tabindex="-1"></a></span>
 <span id="cb22-9"><a href="#cb22-9" tabindex="-1"></a><span class="co"># Track 2 denominator: LGBT adult population % (2012–2024 only)</span></span>
-<span id="cb22-10"><a href="#cb22-10" tabindex="-1"></a><span class="co"># Note: pre-2012 data does not exist — see build_population_datasets.py for methodology</span></span>
+<span id="cb22-10"><a href="#cb22-10" tabindex="-1"></a><span class="co"># Note: pre-2012 data does not exist — see 00_build_reference_data.R for methodology</span></span>
 <span id="cb22-11"><a href="#cb22-11" tabindex="-1"></a>pop_lgbt <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(RAW_POP_LGBT, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
 <span id="cb22-12"><a href="#cb22-12" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">STATE_NAME =</span> State, <span class="at">DATA_YEAR =</span> Year, <span class="at">LGBT_PCT =</span> LGBT_Pct)</span>
 <span id="cb22-13"><a href="#cb22-13" tabindex="-1"></a></span>
@@ -3404,7 +3405,7 @@ therefore no rate.</p>
 <span id="cb42-8"><a href="#cb42-8" tabindex="-1"></a>  <span class="co"># Join LGBT population fraction (Track 2 denominator, 2012+ only)</span></span>
 <span id="cb42-9"><a href="#cb42-9" tabindex="-1"></a>  <span class="fu">left_join</span>(pop_lgbt,   <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&quot;DATA_YEAR&quot;</span>, <span class="st">&quot;STATE_NAME&quot;</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb42-10"><a href="#cb42-10" tabindex="-1"></a>  <span class="co"># Join time-varying law panel (LAW_LEVEL specific to each state × year)</span></span>
-<span id="cb42-11"><a href="#cb42-11" tabindex="-1"></a>  <span class="co"># Source: build_law_panel.py (Movement Advancement Project)</span></span>
+<span id="cb42-11"><a href="#cb42-11" tabindex="-1"></a>  <span class="co"># Source: 00_build_reference_data.R (MAP + Wikipedia timeline)</span></span>
 <span id="cb42-12"><a href="#cb42-12" tabindex="-1"></a>  <span class="fu">left_join</span>(law_panel <span class="sc">|&gt;</span> <span class="fu">select</span>(STATE_NAME, DATA_YEAR, LAW_LEVEL, HC_LAW_SO, HC_LAW_GI),</span>
 <span id="cb42-13"><a href="#cb42-13" tabindex="-1"></a>            <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&quot;STATE_NAME&quot;</span>, <span class="st">&quot;DATA_YEAR&quot;</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb42-14"><a href="#cb42-14" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>

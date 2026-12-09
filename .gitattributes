@@ -1,0 +1,4 @@
+# Rendered R Markdown notebooks are documentation, not source code.
+# Excluding them lets GitHub report this repository as R (the analysis
+# language) instead of HTML.
+notebooks/*.html linguist-documentation
