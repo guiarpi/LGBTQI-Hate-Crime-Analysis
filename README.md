@@ -12,7 +12,7 @@ This project analyses LGBTQI+-motivated hate crime incidents reported to the FBI
 2. Do state hate crime laws, income inequality or population size explain differences in recorded rates between states?
 3. Can state-level context predict whether an individual incident is violent?
 
-It covers the full lifecycle in R: reproducible data acquisition from official sources, a cleaning and feature-engineering pipeline, EDA, statistical testing with robustness checks, and machine learning with tidymodels, plus an interactive Tableau dashboard.
+It covers the full lifecycle in R: reproducible data acquisition from official sources, a cleaning and feature-engineering pipeline, EDA, statistical testing with robustness checks, and machine learning with tidymodels, plus a Tableau dashboard (work in progress).
 
 ---
 
@@ -187,7 +187,7 @@ Each script finds the project root itself, so it also runs from the `R/` folder 
 | Gini Scatter | Inequality × rate by policy tier |
 | Seasonality Heatmap | Month × violent / non-violent |
 
-**Interactivity:** a `Selected Year` parameter drives the map and KPI tiles, and a `Rate Track` parameter switches between the two denominators. Clicking a state filters the trend chart.
+**Status: work in progress.** All ten worksheets and the dashboard layout are built. A `Rate Track` control switches between the two denominators, and selecting marks highlights related data across sheets. Still to do: a year control on the dashboard (the map and KPI tiles currently show a fixed `Selected Year`), click-a-state filtering of the trend chart, and publishing to Tableau Public.
 
 > The workbook stores the data folder as an absolute path from the machine it was built on. On another machine Tableau will ask you to locate the two CSVs: point it at this repo's `data/` folder. `lgbtq_hate_crimes_full.csv` is gitignored, so run `R/01_data_pipeline.R` first.
 
@@ -239,7 +239,7 @@ This is a complete rebuild of a project first completed at the National College 
 - predicts a meaningful target (violence) rather than offense type;
 - adds formal inference with robustness checks (clustered SEs, two-way fixed effects);
 - uses tidymodels with cross-validated tuning;
-- adds a Tableau dashboard and reproducible notebooks.
+- adds reproducible notebooks and a Tableau dashboard (in progress).
 
 ---
 
